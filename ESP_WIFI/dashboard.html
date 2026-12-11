@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCI_EXBH · Open Wi-Fi Awareness</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--surf:#010409;--fg:#e6edf3;--mut:#8b949e;
+ --br:#30363d;--cyan:#39c5cf;--amber:#e3b341;--grn:#3fb950;--red:#f85149;--purple:#a371f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{max-width:1260px;margin:auto;padding:clamp(14px,3vw,30px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;color:var(--cyan);letter-spacing:-.02em}
+h2{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}
+h3{font-size:14px;color:var(--mut)}
+code,.mono{font-family:inherit}
+small,.muted{color:var(--mut);font-size:12px}
+.hero{background:linear-gradient(135deg,#0f2630 0%,#1a1830 100%);
+ border:1px solid var(--br);padding:18px 22px;border-radius:14px;margin-bottom:14px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.status{display:inline-block;border-radius:99px;padding:3px 10px;background:#1c222b;color:var(--mut);
+ font-weight:700;font-size:11px;border:1px solid var(--br)}
+.status[data-live=true]{background:#0b2a17;color:var(--grn);border-color:var(--grn)}
+.status[data-live=false]{background:#2d1618;color:var(--red);border-color:var(--red)}
+.hero p{color:#cde4d7;margin-top:6px;font-size:13px;overflow-wrap:anywhere}
+.join{padding:12px 16px;margin:0 0 18px;background:#172554;border:1px solid var(--cyan);
+ border-radius:10px;color:#cde7ff;font-size:13px}
+.join b{color:var(--cyan)}
+.join code{background:#0a1a3a;padding:2px 6px;border-radius:4px;color:#fff;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.tile{background:var(--surf);border:1px solid var(--br);border-radius:12px;padding:14px;min-width:0}
+.tile dt{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.tile dd{margin:4px 0 0;font-size:26px;font-weight:700;line-height:1.1;color:var(--fg);
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+section{min-width:0}
+section>p{margin:3px 0 12px;color:var(--mut);font-size:12px}
+.stations,.visits{display:grid;gap:12px}
+.card{background:var(--surf);border:1px solid var(--br);border-radius:12px;padding:14px;overflow:auto}
+.empty{color:var(--amber);padding:14px;text-align:center}
+.station-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.station-top code{font-size:14px;font-weight:700;color:var(--fg);overflow-wrap:anywhere}
+.reading{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.reading small{font-size:12px;color:var(--mut);font-weight:400;margin-left:4px}
+.good{color:var(--grn)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.gauge{height:8px;background:#1c222b;border-radius:4px;overflow:hidden;margin:8px 0 10px}
+.gauge>i{display:block;height:100%;border-radius:4px;transition:width .3s}
+svg{width:100%;height:150px;display:block;margin:6px 0}
+.grid{stroke:#1c222b;stroke-width:1}
+.axis{fill:var(--mut);font:10px ui-monospace,Menlo,Consolas,monospace}
+.trace{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.motion{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;padding-top:10px;border-top:1px solid #1c222b}
+.motion-label{font-weight:700;font-size:13px;letter-spacing:.04em}
+.motion-meta{color:var(--mut);font-size:12px}
+.badge{font-size:10px;padding:1px 7px;border-radius:999px;border:1px solid var(--br);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.badge-rand{color:var(--amber);border-color:var(--amber)}
+details.card{padding:0}
+details>summary{list-style:none;padding:12px 14px;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details .details{padding:0 14px 14px}
+.visit-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.visit-head b{color:var(--fg);font-size:14px;font-weight:700}
+.details{margin:4px 0 0;display:grid;gap:4px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);font-size:13px}
+.details dt{color:var(--amber)}.details dd{margin:0;color:var(--fg);overflow-wrap:anywhere}
+.diagnostics{margin-top:18px}
+.diagnostics .details{grid-template-columns:minmax(0,140px) minmax(0,1fr)}
+#save-error{color:var(--red)}
+@media(max-width:850px){.cols{grid-template-columns:1fr}}
+@media(max-width:550px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile dd{font-size:21px}.reading{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header class="hero">
+  <div class="hero-top">
+    <span class="kicker">SCI_EXBH &middot; Science exhibition</span>
+    <span class="status" id="status" role="status">Starting</span>
+  </div>
+  <h1>Open Wi-Fi Awareness</h1>
+  <p id="connection">Waiting for the dashboard connection&hellip;</p>
+</header>
+
+<p class="join">
+  <b>&raquo;</b> Join <b id="ssid">Free_Public_WiFi</b> on any phone / laptop.
+  If the sign-in popup doesn't appear (common on Samsung / newer Android),
+  open a browser and go to <code id="portal">http://192.168.4.1/</code>.
+</p>
+
+<dl class="metrics">
+  <div class="tile"><dt>Devices connected</dt><dd id="clients">&mdash;</dd></div>
+  <div class="tile"><dt>Updates / sec</dt><dd id="rate">&mdash;</dd></div>
+  <div class="tile"><dt>Board uptime</dt><dd id="uptime">&mdash;</dd></div>
+  <div class="tile"><dt>Free heap</dt><dd id="heap">&mdash;</dd></div>
+</dl>
+
+<div class="cols">
+  <section aria-labelledby="signal-title">
+    <h2 id="signal-title">// Live Wi-Fi signal &middot; motion</h2>
+    <p>Each card = one connected device. RSSI (dBm) is measured by the ESP32; "motion" is the standard deviation of the last ~4&thinsp;s of RSSI samples &mdash; bodies moving near the radio perturb multipath, so jitter rises.</p>
+    <div class="stations" id="stations"></div>
+  </section>
+  <section aria-labelledby="visits-title">
+    <h2 id="visits-title">// Portal device reports</h2>
+    <p>Each card = one browser that loaded the portal. Click to expand the full fingerprint.</p>
+    <div class="visits" id="visits"></div>
+  </section>
+</div>
+
+<section class="card diagnostics" aria-labelledby="diagnostics-title">
+  <h2 id="diagnostics-title">// Saved board diagnostics</h2>
+  <p id="saved-time" class="muted">Waiting for the first board update.</p>
+  <dl class="details" id="diagnostics"></dl>
+  <p id="save-error" hidden></p>
+</section>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var COLORS = ['#39c5cf','#e3b341','#3fb950','#a371f7','#f85149'];
+  var labels = {
+    os:'os',br:'browser',platform:'platform',scr:'screen',viewport:'viewport',
+    depth:'color_depth',touch:'touch_points',cores:'cpu_cores',ram:'ram_hint_gb',
+    gpu:'gpu',vendor:'gpu_vendor',lang:'language',tz:'timezone',theme:'ui_theme',
+    reduced:'motion_pref',cookies:'cookies',fonts:'fonts_detected',canvas:'canvas_fp',
+    audio:'audio_fp',caps:'api_capabilities',webrtc:'webrtc_local_ip',
+    online:'online_flag',netType:'net_type',netSpeed:'net_speed',
+    plugins:'plugins',dnt:'do_not_track',fp:'fingerprint_id',ip:'ip'
+  };
+  var resetReasons = ['Unknown','Power on','External','Software','Crash',
+    'Interrupt WDT','Task WDT','Watchdog','Deep sleep','Brownout','SDIO'];
+  var lastReports = null;
+  function byId(id) { return document.getElementById(id); }
+  function present(v) { return v !== undefined && v !== null && v !== ''; }
+  function set(id, v) { byId(id).textContent = present(v) ? v : '—'; }
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function empty(msg) { return '<div class="card empty">'+esc(msg)+'</div>'; }
+  function duration(v) {
+    if (!present(v)) return null;
+    var h=Math.floor(v/3600), m=Math.floor((v%3600)/60), s=v%60;
+    return (h?h+'h ':'')+(m||h?m+'m ':'')+s+'s';
+  }
+  function heap(v) { return present(v) ? (v/1024).toFixed(1)+' KiB' : null; }
+  function row(k, v) { return present(v) ? '<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>' : ''; }
+  function sigClass(rssi) { return rssi > -60 ? 'good' : rssi > -75 ? 'warn' : 'bad'; }
+  function sigPct(rssi) {
+    return Math.max(0, Math.min(100, Math.round((rssi + 95) / 65 * 100)));
+  }
+  function motionVerdict(v) {
+    if (!present(v)) return { label: 'COLLECTING', cls: 'muted' };
+    if (v > 4)   return { label: 'MOVING',       cls: 'bad' };
+    if (v > 1.5) return { label: 'slight motion', cls: 'warn' };
+    return { label: 'still', cls: 'good' };
+  }
+  function isLocalMac(mac) {
+    try { return (parseInt(mac.split(':')[0], 16) & 0x02) !== 0; } catch (e) { return false; }
+  }
+  function chart(samples, span, colorIdx) {
+    var left=38, right=514, top=6, bottom=120, low=-95, high=-30;
+    var color = COLORS[colorIdx % COLORS.length];
+    function x(age) { return right - (right - left) * Math.max(0, Math.min(1, age/span)); }
+    function y(dbm) { return bottom - (bottom - top) * (Math.max(low, Math.min(high, dbm)) - low) / (high - low); }
+    var grid = [-35, -55, -75, -95].map(function (dbm) {
+      return '<line class="grid" x1="'+left+'" y1="'+y(dbm)+'" x2="'+right+'" y2="'+y(dbm)+'"/>'+
+        '<text class="axis" x="2" y="'+(y(dbm)+3)+'">'+dbm+'</text>';
+    }).join('');
+    if (samples.length < 2) {
+      return '<svg viewBox="0 0 520 140" role="img" aria-label="Collecting samples">'+grid+
+        '<text class="axis" x="260" y="70" text-anchor="middle">collecting samples&hellip;</text></svg>';
+    }
+    var line = samples.map(function (s) { return x(s[0]).toFixed(1)+','+y(s[1]).toFixed(1); }).join(' ');
+    var last = samples[samples.length - 1];
+    return '<svg viewBox="0 0 520 140" role="img" aria-label="Signal strength in dBm">'+grid+
+      '<polyline class="trace" stroke="'+color+'" points="'+line+'"/>'+
+      '<circle fill="'+color+'" cx="'+x(last[0])+'" cy="'+y(last[1])+'" r="4"/>'+
+      '<text class="axis" x="'+left+'" y="138">'+span+'s ago</text>'+
+      '<text class="axis" x="'+right+'" y="138" text-anchor="end">now</text></svg>';
+  }
+  function stationCard(st, data, idx) {
+    var motion = motionVerdict(st.variation);
+    var sigCls = sigClass(st.rssi);
+    var pct = sigPct(st.rssi);
+    var color = COLORS[idx % COLORS.length];
+    var randTag = isLocalMac(st.mac) ? '<span class="badge badge-rand">randomized MAC</span>'
+                                      : '<span class="badge">real OUI</span>';
+    var varStr = present(st.variation) ? st.variation.toFixed(1) + ' dB' : '&mdash;';
+    return '<article class="card">' +
+      '<div class="station-top">' +
+        '<code><span style="color:'+color+'">&#9679;</span> ' + esc(st.mac) + ' ' + randTag + '</code>' +
+        '<span class="reading '+sigCls+'">'+st.rssi+' <small>dBm</small></span>' +
+      '</div>' +
+      '<small class="muted">online '+duration(st.online)+' &middot; '+st.samples.length+' samples</small>' +
+      '<div class="gauge"><i style="width:'+pct+'%;background:var(--'+(sigCls==='good'?'grn':sigCls==='warn'?'amber':'red')+')"></i></div>' +
+      chart(st.samples, data.history_seconds, idx) +
+      '<div class="motion">' +
+        '<span class="motion-label '+motion.cls+'">&#9679; '+motion.label+'</span>' +
+        '<span class="motion-meta">jitter <b style="color:var(--fg)">'+varStr+'</b> over '+data.variation_seconds+'s window</span>' +
+      '</div>' +
+    '</article>';
+  }
+  function render(data) {
+    var telem = data.telem, saved = data.saved, status = byId('status');
+    status.setAttribute('data-live', data.fresh);
+    set('status', data.fresh ? 'LIVE' : data.serial_ok ? 'waiting' : 'USB offline');
+    set('connection', data.fresh ?
+      'ESP32 connected over USB' + (telem.build ? ' · firmware ' + telem.build : '') :
+      data.status);
+    set('ssid', telem.ssid || 'Free_Public_WiFi');
+    set('portal', data.portal);
+    set('clients', present(telem.n) && present(telem.capacity) ?
+      telem.n + ' / ' + telem.capacity : telem.n);
+    set('rate', data.fresh && data.hz > 0 ? data.hz.toFixed(2) + ' Hz' : null);
+    set('uptime', duration(telem.up));
+    set('heap', heap(telem.heap));
+    byId('stations').innerHTML = data.stations.map(function (st, idx) {
+      return stationCard(st, data, idx);
+    }).join('') || empty(data.fresh ?
+      'waiting for a device to join "' + (telem.ssid || 'Free_Public_WiFi') + '"…' :
+      'connect the ESP32 to see live readings');
+    var reports = JSON.stringify(data.visits);
+    if (lastReports !== reports) {
+      lastReports = reports;
+      byId('visits').innerHTML = data.visits.map(function (v) {
+        var heading = (v.os || 'Unknown device') + (v.br ? ' · ' + v.br : '');
+        var detailHtml = Object.keys(labels).map(function (k) {
+          return row(labels[k], v[k]);
+        }).join('');
+        if (v.dev) detailHtml += row('inference', 'developer / power-user');
+        return '<details class="card"><summary><span class="visit-head">' +
+          '<b>' + esc(heading) + '</b>' +
+          '<small>' + esc(v.ts) + '</small></span></summary>' +
+          '<dl class="details">' + detailHtml + '</dl></details>';
+      }).join('') || empty('no portal visits yet');
+    }
+    set('saved-time', saved ? 'last checkpoint · ' + new Date(saved.at*1000).toLocaleString() :
+      'waiting for first board update');
+    byId('diagnostics').innerHTML = saved ?
+      row('firmware', saved.build) +
+      row('board_error', saved.board_error) +
+      row('wifi_channel', saved.channel) +
+      row('last_reset', resetReasons[saved.reset]) +
+      row('free_heap', heap(saved.heap)) +
+      row('uptime', duration(saved.up)) +
+      row('connected_devices', saved.n) : '';
+    byId('save-error').hidden = !data.save_error;
+    if (data.save_error) set('save-error', 'could not save diagnostics: ' + data.save_error);
+  }
+  function poll() {
+    var request = new XMLHttpRequest(), scheduled = false;
+    function next() { if (!scheduled) { scheduled = true; window.setTimeout(poll, 1000); } }
+    function offline() {
+      byId('status').setAttribute('data-live', 'false');
+      set('status', 'dashboard offline');
+      set('connection', 'the local server stopped responding, reconnecting…');
+      ['clients','rate','uptime','heap'].forEach(function (id) { set(id, null); });
+      byId('stations').innerHTML = empty('live readings will return when the dashboard reconnects');
+      next();
+    }
+    request.open('GET', '/data', true);
+    request.timeout = 3000;
+    request.onload = function () {
+      try {
+        if (request.status !== 200) { offline(); return; }
+        render(JSON.parse(request.responseText)); next();
+      } catch (error) { offline(); }
+    };
+    request.onerror = request.ontimeout = offline;
+    request.send();
+  }
+  poll();
+}());
+</script>
+</body>
+</html>

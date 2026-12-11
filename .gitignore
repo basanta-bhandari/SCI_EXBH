@@ -1,0 +1,33 @@
+# Private local notes (never pushed)
+/CLAUDE.md
+/.notes/
+
+# ESP_WIFI: build output, Python env, board dumps
+ESP_WIFI/.pio/
+*.bin
+!ESP_WIFI/firmware/sci_exbh.bin
+.venv/
+__pycache__/
+*.py[cod]
+last-board.json
+
+# LEARN_AI: deps, build output, runtime data (keys live in data/)
+node_modules/
+.next/
+LEARN_AI/data/
+LEARN_AI/dist/
+LEARN_AI/core-plugins/
+.sdk/
+
+# Secrets, everywhere
+.env
+.env.*
+auth.json
+*-credentials.json*
+*.key
+*.pem
+
+*.log
+*.tsbuildinfo
+.DS_Store
+!LEARN_AI/tests/fixtures/**

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+/data/
+/.fresh-data/
+.env*
+/auth.json
+/*-credentials.json*
+dist/
+/core-plugins/
+.sdk/
+/public/plugin-authoring/
+*.log
+*.tsbuildinfo
