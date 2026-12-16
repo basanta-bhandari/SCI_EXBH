@@ -72,9 +72,9 @@ older Settings/startup reads cannot undo an acknowledged save.
 
 Explicit initial-focus targets take precedence. Otherwise a modal focuses:
 
-1. Its first eligible editable text/number field.
-2. Its eligible content heading, if no field exists.
-3. Its accessible boundary or painted frame, not the close action.
+- Its first eligible editable text/number field.
+- Its eligible content heading, if no field exists.
+- Its accessible boundary or painted frame, not the close action.
 
 Disabled, read-only, hidden and inactive controls are ineligible. Headerless surfaces do
 not focus non-rendering `display: contents` wrappers. This does not enable native Tab.

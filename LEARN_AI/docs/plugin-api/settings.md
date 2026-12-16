@@ -4,11 +4,11 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [BACKGROUND_MODEL_ROLES](#background_model_roles) — supporting declaration
-- [BackgroundModelRole](#backgroundmodelrole) — supporting declaration
-- [MODEL_SLOTS](#model_slots) — supporting declaration
-- [ModelSlot](#modelslot) — supporting declaration
-- [ModelSlotName](#modelslotname) — supporting declaration
+- [BACKGROUND_MODEL_ROLES](#background_model_roles) · supporting declaration
+- [BackgroundModelRole](#backgroundmodelrole) · supporting declaration
+- [MODEL_SLOTS](#model_slots) · supporting declaration
+- [ModelSlot](#modelslot) · supporting declaration
+- [ModelSlotName](#modelslotname) · supporting declaration
 
 ## BACKGROUND_MODEL_ROLES
 

@@ -4,19 +4,19 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [CallUsage](#callusage) — supporting declaration
-- [ChatKind](#chatkind) — supporting declaration
+- [CallUsage](#callusage) · supporting declaration
+- [ChatKind](#chatkind) · supporting declaration
 - [ChatListItem](#chatlistitem)
 - [ChatRecord](#chatrecord)
-- [ChatSettings](#chatsettings) — supporting declaration
-- [ChatSummary](#chatsummary) — supporting declaration
-- [ExtractionRunUsage](#extractionrunusage) — supporting declaration
-- [ExtractionStageUsage](#extractionstageusage) — supporting declaration
-- [ImageSnapshot](#imagesnapshot) — supporting declaration
-- [SideChatAnchor](#sidechatanchor) — supporting declaration
-- [SideChatMessage](#sidechatmessage) — supporting declaration
-- [SideChatThread](#sidechatthread) — supporting declaration
-- [TurnUsage](#turnusage) — supporting declaration
+- [ChatSettings](#chatsettings) · supporting declaration
+- [ChatSummary](#chatsummary) · supporting declaration
+- [ExtractionRunUsage](#extractionrunusage) · supporting declaration
+- [ExtractionStageUsage](#extractionstageusage) · supporting declaration
+- [ImageSnapshot](#imagesnapshot) · supporting declaration
+- [SideChatAnchor](#sidechatanchor) · supporting declaration
+- [SideChatMessage](#sidechatmessage) · supporting declaration
+- [SideChatThread](#sidechatthread) · supporting declaration
+- [TurnUsage](#turnusage) · supporting declaration
 
 ## CallUsage
 
@@ -339,7 +339,7 @@ id: string;
 
 ### ChatSettings thinkingLevel
 
-pi thinking level — must be in the chosen model's supported list
+pi thinking level · must be in the chosen model's supported list
 (getSupportedThinkingLevels; enforced by the settings route).
 
 ```ts
@@ -461,7 +461,7 @@ settings?: ChatSettings;
 Supporting declaration used by a public type. This is not an additional runtime API or SDK helper.
 
 One finished (or failed mid-flight) extraction run's usage record.
-Appended to the chat's `extractions` log when the run ends — success or
+Appended to the chat's `extractions` log when the run ends · success or
 failure, because money was spent either way; `stats` is present only
 when the merger actually ran.
 
@@ -492,7 +492,7 @@ export interface ExtractionRunUsage {
 
 ### ExtractionRunUsage startedAt
 
-The run's registry startedAt (ms) — the idempotency key.
+The run's registry startedAt (ms) · the idempotency key.
 
 ```ts
 startedAt: number;
@@ -520,7 +520,7 @@ stats?: EmissionStats;
 
 ### ExtractionRunUsage stages
 
-Model usage per stage, in pipeline order (merger is deterministic —
+Model usage per stage, in pipeline order (merger is deterministic ·
 no model call, no entry).
 
 ```ts
@@ -546,7 +546,7 @@ auditor: ExtractionStageUsage;
 
 Supporting declaration used by a public type. This is not an additional runtime API or SDK helper.
 
-One pipeline stage's model usage — the stage's model + every step it
+One pipeline stage's model usage · the stage's model + every step it
 billed (CallUsage per agent step). Steps, not a sum: cost and context
 folds happen at read time (core/prices.ts).
 
@@ -675,7 +675,7 @@ blockIndex: number;
 
 ### SideChatAnchor blockText
 
-The block's markdown source when the thread was opened — the
+The block's markdown source when the thread was opened · the
 default quote, and the anchor's text if the record is ever re-split.
 
 ```ts
@@ -915,7 +915,7 @@ id: string;
 
 ### TurnUsage messageId
 
-The assistant message the turn produced — provenance, keys this
+The assistant message the turn produced · provenance, keys this
 entry to the transcript (the block this turn "belongs" to).
 
 ```ts

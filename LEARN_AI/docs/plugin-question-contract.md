@@ -1,4 +1,4 @@
-# Plugin question tools — API v1 contract
+# Plugin question tools · API v1 contract
 
 Custom teaching questions share the native question lifecycle. This contract describes
 the matching source/build. Match the target app using the downloaded skill's `bundle.json`;
@@ -6,7 +6,7 @@ API v1 alone does not identify every available capability. Exact types live in
 `src/core/plugin-questions.ts` and the matching type-only SDK. For practice, use the
 separate [problem contract](plugin-problem-contract.md), not teaching enrollment.
 
-## 1. Scope and ownership
+## Scope and ownership
 
 The host owns canonical identity, saved contracts, validation/persistence/continuation,
 question cards/dock, fold/reveal, submission/dismissal, session stats, microphone/model
@@ -18,7 +18,7 @@ This is not a generic pending-input/forms framework, host code-editor catalogue,
 persistent editor-draft format, core chat migration hook or replacement for builtin
 question grading. The ordinary teacher reviews the saved answer and any observations.
 
-## 2. Backend registration
+## Backend registration
 
 `ctx.registerQuestionType(definition)` returns an unregister function:
 
@@ -63,7 +63,7 @@ Return `undefined`/`[]` or readable error strings. Async/thenable validation is 
 Authoring errors do not pose a question; answer errors preserve pending input/drafts.
 A schema-valid but incorrect answer is not a validation failure.
 
-## 3. Schema and JSON boundary
+## Schema and JSON boundary
 
 Use self-contained persistable schemas supported by the installed TypeBox compiler.
 Compile the plain persisted representation, preserving local JSON Pointer reference
@@ -76,7 +76,7 @@ Values are finite JSON: strings, finite numbers, booleans, null, arrays and plai
 Do not convert, clean, trim, truthiness-filter or silently omit values. Preserve raw code
 whitespace and valid `false`, `0`, `null`, empty strings/arrays exactly.
 
-## 4. Durable authority and stream presentation
+## Durable authority and stream presentation
 
 A frozen accepted per-turn registry plus host pose ledger attest successful execution.
 Only a successful host pose creates pending authority: raw arguments, tool-name
@@ -104,7 +104,7 @@ OS/browser sandbox or a promise that authored prose cannot contain an answer.
 Strip app-only metadata from model messages. Never rewrite historical calls or allow
 plugin callbacks to migrate core chat records.
 
-## 5. Canonical adoption, submission and compatibility
+## Canonical adoption, submission and compatibility
 
 Mount actionable editors only after canonical persistence/client adoption. Live attempts
 may show non-actionable placeholders. After stream termination explicitly reconcile;
@@ -112,7 +112,7 @@ a failed read stays gated with reconciliation-only Retry, never another teacher 
 Connection-generation/epoch/ticket fences reject detached completions. Reconnecting the
 same occurrence must start/join a current task, not reuse obsolete readiness.
 
-Submission binds stable question ID **and exact occurrence**, not only call ID. Pending
+Submission binds stable question ID **and exact occurrence**. The call ID alone is insufficient. Pending
 plugin questions cannot be bypassed by ordinary text/Continue/Retry or legacy builtin
 answer/dismiss paths. Session settings/model changes remain possible.
 
@@ -134,7 +134,7 @@ Compatibility is explicit:
   pending input with readable fallback and recovery dismissal. Frontend failure cannot
   declare incompatibility. No automatic upgrade/range/migration over chat records exists.
 
-## 6. Grading and saved results
+## Grading and saved results
 
 Optional `gradeAnswer(context)` runs **after validation, before save**, receiving immutable
 historical input/answer and a host signal. Return any finite JSON, not a host envelope.
@@ -179,7 +179,7 @@ Lost acknowledgment requires canonical reconciliation, not a guessed new submiss
 Dismissal/incompatibility produce honest host cancellation results, not learner answers,
 and do not automatically run the teacher. Next deliberate input follows normal wake rules.
 
-## 7. Frontend slots, drafts and lifetime
+## Frontend slots, drafts and lifetime
 
 `registerQuestionRenderer({id,supportedContractVersions,mountQuestion?,mountAnswerEditor,
 mountAnswered?})` returns an unregister function scoped to the owning plugin/type.
@@ -209,7 +209,7 @@ Keep mounts alive across folding, updating active state. Same-question canonical
 must not remount. In-memory occurrence-keyed drafts survive remounts while the session model
 lives, not necessarily model destruction/reload/restart. No persistent draft format is added.
 
-## 8. Keyboard, dictation and native UI
+## Keyboard, dictation and native UI
 
 Host Enter submits; Shift+Enter edits a newline; reserved Cmd/Ctrl+Enter submits subject
 to readiness/IME. Offer plain Tab, Enter, Shift+Enter and Escape to the active eligible
@@ -263,7 +263,7 @@ Fallback respects reveal pacing, shows safe saved Markdown/status, disables subm
 and exposes recovery dismissal. Copy: `Preparing question…`, `Question unavailable`,
 `Dismiss question`, `Could not sync the saved session.` / `Retry syncing`.
 
-## 9. Testing
+## Testing
 
 Tests should cover ledger-attested poses/mixed batches, stream suppression, canonical
 reconnect/adoption, exact occurrences, schemas/local references, unavailable/incompatible

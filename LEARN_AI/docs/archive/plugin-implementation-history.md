@@ -15,43 +15,43 @@ Source: `docs/plugin-architecture.md` before documentation cleanup.
 
 ## Implementation increments and validation
 
-1. Package/runtime host, activation, management state, native external module loading.
-2. Frontend activation, custom view/settings/action surfaces and operation bridge.
-3. Thin learning-data readers, catalog/inference and usage attribution.
-4. Plugin-local managed agents and navigation/restart interaction recovery.
-5. Off-network example plugins/testing, packaged external-plugin proof.
-6. Authoring docs/types, template and coding-agent skill.
-7. Additive native agent contributions and shared renderer surfaces.
-8. Validated result tasks, native background-tool adapter and durable delivery/recovery.
-9. Host view shell, explicit action placements, controlled UI helpers, dedicated plugin
+- Package/runtime host, activation, management state, native external module loading.
+- Frontend activation, custom view/settings/action surfaces and operation bridge.
+- Thin learning-data readers, catalog/inference and usage attribution.
+- Plugin-local managed agents and navigation/restart interaction recovery.
+- Off-network example plugins/testing, packaged external-plugin proof.
+- Authoring docs/types, template and coding-agent skill.
+- Additive native agent contributions and shared renderer surfaces.
+- Validated result tasks, native background-tool adapter and durable delivery/recovery.
+- Host view shell, explicit action placements, controlled UI helpers, dedicated plugin
    settings pages and shared collapsed result presentation.
-10. Shared host worker-request admission and standalone worker activity integration.
-11. Knowledge-picker control reusing the existing host Chains/source-organization UI.
-12. App-wide shared dialog/menu/popup/view-scope foundation and full-window modal plugin
+- Shared host worker-request admission and standalone worker activity integration.
+- Knowledge-picker control reusing the existing host Chains/source-organization UI.
+- App-wide shared dialog/menu/popup/view-scope foundation and full-window modal plugin
     picker integration.
-13. Static host Markdown mount, built-ins only and without auxiliary controls.
-14. Bounded native plugin questions and owner-scoped question/editor presentation.
-15. Native submission interception, explicit learner images and session-body surfaces —
+- Static host Markdown mount, built-ins only and without auxiliary controls.
+- Bounded native plugin questions and owner-scoped question/editor presentation.
+- Native submission interception, explicit learner images and session-body surfaces  -
     implemented and verified on `feature/plugin-architecture`, not released, at the
     separate 3,869-test checkpoint below.
-16. Approved UI presentation polish and origin-sensitive knowledge-picker policy —
+- Approved UI presentation polish and origin-sensitive knowledge-picker policy  -
     **implemented and verified, uncommitted on `feature/plugin-architecture`, not released**,
     at the separate 3,908-test checkpoint below.
-17. Host plugin-question keyboard defaults, compact Thinking and navigation/canonical-read
-    recovery — **implemented and verified, uncommitted on `feature/plugin-architecture`,
+- Host plugin-question keyboard defaults, compact Thinking and navigation/canonical-read
+    recovery, **implemented and verified, uncommitted on `feature/plugin-architecture`,
     not released**, at the separate 3,965-test checkpoint. The 3,925-test native-parity and
     3,908-test UI-polish checkpoints remain separate historical evidence.
-18. Shared native tree presentation foundation and controlled plugin `mountTree` —
+- Shared native tree presentation foundation and controlled plugin `mountTree`  -
     **implemented and verified, uncommitted on `feature/plugin-architecture` above
     `bdd0666`, not released or installed**, at the separate
     4,021-test / 568-suite checkpoint (historical destination: `plugin-tree-contract.md#verification-checkpoint--2026-11-04`).
     No native controller/business-logic or product-plugin migration is included.
-19. Generalized page-body `openSurface(surface, { signal })`, compatible with explicit
-    native targets — **implemented and verified, uncommitted above `8dd7409`**.
+- Generalized page-body `openSurface(surface, { signal })`, compatible with explicit
+    native targets, **implemented and verified, uncommitted above `8dd7409`**.
     See session-extension contract section 12 (historical destination: `plugin-session-extension-contract.md#12-generalized-page-body-surfaces--implemented-and-verified`).
     No new method, native submission scope, install or release is added.
-20. Human-approved generic plugin-question `gradeAnswer`, persisted generic outcome and
-    pose-frozen v2 grading requirement — approved contract described above; no final
+- Human-approved generic plugin-question `gradeAnswer`, persisted generic outcome and
+    pose-frozen v2 grading requirement, approved contract described above; no final
     runtime/build/packaging/release verification is claimed by the earlier checkpoints.
 
 Validation includes focused lifecycle/storage/interaction tests, existing teaching/practice
@@ -61,7 +61,7 @@ checks. Full flashcards are the reference future consumer; generation cadence, r
 algorithm, source/deletion policy, prompts and other product behavior require their own
 approved specification.
 
-### UI implementation note — 2026-11-01
+### UI implementation note · 2026-11-01
 
 This increment documents the approved host-shell/explicit-placement API, controlled
 widgets and composer preset, exclusive explicit-destination dictation, dedicated settings
@@ -72,7 +72,7 @@ teaching-extension examples now consume these public APIs. This scope does not a
 automatic sidebar chrome, core settings writes, a general UI schema, or a new worker
 execution model. Existing installed example copies are not overwritten.
 
-### Question defaults and navigation recovery — implemented and verified
+### Question defaults and navigation recovery · implemented and verified
 
 **Implemented and verified, uncommitted on `feature/plugin-architecture`, not released.**
 Scope: host Enter-submit/Shift+Enter-newline for plugin editors and host Thinking,
@@ -130,7 +130,7 @@ Cache Components/Activity (Cache Components is false). These results do not esta
 actual microphone recording, paid-provider quality/entitlement, signed-installer or
 real-profile installation behavior. No commit, push or release is implied.
 
-### UI-polish status — 2026-11-03
+### UI-polish status · 2026-11-03
 
 **Implemented and verified, uncommitted on `feature/plugin-architecture`, not released.**
 This checkpoint covers self-contained 11px selectors, the standard composer's text-only
@@ -190,7 +190,7 @@ paid-provider, signed-installer, real-profile installation, full Electron-window
 Windows/Linux runtime behavior. The prior wheel-over-native-prose follow-up remains
 unresolved. No commit, push or release is recorded or authorized by this verification.
 
-### Native session-extension verification checkpoint — 2026-11-02
+### Native session-extension verification checkpoint · 2026-11-02
 
 The native submission/image/surface increment passed **3,869 tests / 564 suites**, with
 **zero failures or skips**, whole-project TypeScript, ESLint (**zero errors**, only the
@@ -237,7 +237,7 @@ Windows/Linux runtime behavior. The previously recorded wheel-over-native-prose 
 in architecture (historical destination: `architecture.md#10-verification-seams`) remains unresolved; this checkpoint
 does not claim it fixed. Broader UI anchors/context hooks/native send remain deferred.
 
-### Plugin question verification checkpoint — 2026-11-02
+### Plugin question verification checkpoint · 2026-11-02
 
 The bounded v1 host implementation passed **3,778 tests / 560 suites**, with **zero failures
 or skips**, global TypeScript, ESLint (**zero errors**, one pre-existing head warning at
@@ -278,7 +278,7 @@ Artifacts: `/tmp/lh-question-final-gates-Q7Hu4L/*-v3.log`;
 These are fixture/runtime proofs, not real-provider quality/entitlement, signed-installer,
 full Electron-window or Windows/Linux runtime guarantees.
 
-### Static Markdown final verification — 2026-11-02
+### Static Markdown final verification · 2026-11-02
 
 This is the historical pre-question Markdown checkpoint, not question-v1 verification.
 The additive Markdown implementation passed **3,681 tests / 555 suites**, **four example
@@ -309,7 +309,7 @@ installer behavior, a full Electron-window run, Windows/Linux runtime behavior o
 provider generation. The **3,665-test** migration checkpoint `792671e` below remains
 separate historical evidence, not verification of the later Markdown API.
 
-### Historical shared interaction final verification — 2026-11-02
+### Historical shared interaction final verification · 2026-11-02
 
 The approved contract (historical destination: `dialog-overlay-contract.md`) is implemented by the shared modal,
 menu/popup, keyboard and view-scope foundation, superseding the provisional hidden-parent
@@ -340,7 +340,7 @@ These results do not establish signed/notarized installer behavior, a full Elect
 run, Windows/Linux runtime behavior or real-provider inference. The older checkpoints below
 remain separate historical evidence; none of these checkpoints verifies the later static Markdown API.
 
-### Historical ordinary-view picker checkpoint — 3,530 tests
+### Historical ordinary-view picker checkpoint · 3,530 tests
 
 The ordinary-view picker checkpoint passed **3,530 tests**, packaged actual-browser checks
 including source rename, folder creation and drag organization, the full admission checks,
@@ -350,7 +350,7 @@ full-window modal picker or app-wide interaction migration.
 The human-requested WIP checkpoint `2c44868` recorded **3,559 tests** before this migration.
 It includes the provisional foreground experiment and is not final migration proof.
 
-### Historical worker admission and activity verification checkpoint — 2026-11-01
+### Historical worker admission and activity verification checkpoint · 2026-11-01
 
 The admission/activity increment passed **3,513 tests / 552 suites** under the default
 test runner, plus **four separate example-UI tests**, typecheck and lint (zero errors;
@@ -385,7 +385,7 @@ Local verification artifacts (temporary paths):
 These results do not establish signed/notarized installer behavior, a full Electron-window
 run, Windows/Linux runtime behavior or real-provider inference.
 
-### Historical implementation verification — through checkpoint `968ceaa`
+### Historical implementation verification · through checkpoint `968ceaa`
 
 The results below record earlier checkpoints, including the UI checkpoint `968ceaa`.
 They are historical evidence, **not verification of the admission/activity increment**;
@@ -466,13 +466,13 @@ recovery limitation remains. No full flashcard feature is shipped by this change
 
 Source: `docs/plugin-question-contract.md` before documentation cleanup.
 
-## 11. Implementation sequence and verification
+## Implementation sequence and verification
 
-1. Add public contracts, registration validation, pure snapshot/answer readers and identity tests.
-2. Build accepted per-turn question tools, pose ledger, stream suppression/classification and settled canonical authority.
-3. Add canonical submission/dismissal/compatibility and terminal reconciliation; integrate pending/history/model/wake/phase/position helpers.
-4. Add owner-scoped frontend registrations and sibling card/editor/answered mounts, private keyboard/focus integration and host dictation routing.
-5. Document API and lifecycle, add strict SDK-consumer checks and disposable fixtures, and perform independent review.
+- Add public contracts, registration validation, pure snapshot/answer readers and identity tests.
+- Build accepted per-turn question tools, pose ledger, stream suppression/classification and settled canonical authority.
+- Add canonical submission/dismissal/compatibility and terminal reconciliation; integrate pending/history/model/wake/phase/position helpers.
+- Add owner-scoped frontend registrations and sibling card/editor/answered mounts, private keyboard/focus integration and host dictation routing.
+- Document API and lifecycle, add strict SDK-consumer checks and disposable fixtures, and perform independent review.
 
 Required proofs:
 - Native validated pose versus failed authoring; mixed batches; all temporary-ack carriers; unchanged ordinary/builtin behavior; metadata stripped from model input.
@@ -486,7 +486,7 @@ Required proofs:
 
 Preserve the verified Markdown increment and peer-owned product paths. Implementation approval alone did not authorize staging or committing; the human subsequently authorized committing the feature-branch checkpoint. No push, release or product resumption is implied.
 
-## 12. Verified implementation checkpoint — 2026-11-02
+## Verified implementation checkpoint · 2026-11-02
 
 - **3,778 tests / 560 suites passed**, with no failures or skips. Whole-project type checking and diff checks passed. ESLint reported no errors and one pre-existing `source-name-ui` `<head>` warning.
 - Independent backend/core review found no confirmed P1/P2. Frontend review identified three ordering/recovery defects; all were fixed, their three unchanged causal reproducers passed, and the final 126-test focused frontend run passed with no additional confirmed P1/P2.
@@ -499,7 +499,7 @@ Evidence: `/tmp/lh-question-final-gates-Q7Hu4L/`; isolated package and build/SDK
 
 Observed follow-up, left unchanged: trusted upward wheels over an ordinary transcript prose wrapper did not move the transcript, whereas wheels over its blank margin did and naturally folded the dock. No intentional wheel-owning surface was identified; the cause and whether this pre-existed or depends on the question state remain causally unresolved. The browser proof uses the working natural blank-margin interaction and does not establish that all transcript wheel targets behave correctly.
 
-## 13. Question-card native-parity checkpoint — 2026-11-03
+## Question-card native-parity checkpoint · 2026-11-03
 
 The human approved a bounded presentation correction after reviewing coding questions: native pending thinking-field framing; recovery-only dismissal; reading thinking above the submitted card and answer thinking inside. The human explicitly rejected adding blank/whitespace omission rules. These changes are **implemented and verified, uncommitted on `feature/plugin-architecture`, not released**. Shared `ctx.ui` primitives, plugin APIs, saved envelopes, grading, editor key handlers and dictation routing are unchanged.
 
@@ -510,7 +510,7 @@ The human approved a bounded presentation correction after reviewing coding ques
 
 Evidence: `/tmp/lh-question-cards-tests-final.log`, `/tmp/lh-question-cards-build.log`, `/tmp/lh-question-cards-sdk-strict.log`, `/tmp/lh-question-cards-isolated-package-NUCzsG/`, and `/private/tmp/lh-coding-native-3tz94a/evidence.json` with pending/submitted/recovery screenshots. No real learner profile, paid provider, microphone recording, OS IME, code execution, staging or commit is claimed. The earlier wheel-over-prose follow-up remains outside this correction.
 
-## 14. Native-default and reconnection checkpoint — 2026-11-03
+## Native-default and reconnection checkpoint · 2026-11-03
 
 The subsequent human-approved increment is **implemented and verified, uncommitted on `feature/plugin-architecture`, not released**. It supersedes the earlier Enter-editing/host-thinking-newline defaults and phase-sized plugin thinking minimum, not the preserved thinking-channel placement or defined-empty/whitespace rules.
 
@@ -525,7 +525,7 @@ The subsequent human-approved increment is **implemented and verified, uncommitt
 
 Evidence: full Native `/private/tmp/lh-coding-native-7HLV1v/`; production navigation `/private/tmp/lh-coding-native-oE0g2v/`; development navigation `/private/tmp/lh-coding-native-aHcEYr/`; final host gates `/tmp/lh-question-defaults-final-{tests,types,lint,build}.log`; isolated build `/tmp/lh-question-defaults-final-isolated-package-kxuVdF/`. These use disposable profiles and a loopback-only provider, not real learner data, paid providers, OS IME or learner-code execution. The coding package was rebuilt at `plugins/coding-questions/dist/coding-questions`; updating a real installed copy is a separate action and was not performed. No staging, commit, push or release is implied.
 
-## 15. Continuous question opening — 2026-11-04
+## Continuous question opening · 2026-11-04
 
 The human approved a bounded host-only animation correction after frame-level investigation reproduced a two-phase first opening. It is **implemented and verified, uncommitted on `feature/plugin-architecture`, not released**. No plugin API, editor lifecycle, saved data, keyboard or dictation changes are included.
 
@@ -549,22 +549,22 @@ Host gates: `/tmp/lh-question-opening-{tests,types,lint,build,sdk}.log`; isolate
 
 Source: `docs/plugin-session-extension-contract.md` before documentation cleanup.
 
-## 9. Implementation sequence and verification
+## Implementation sequence and verification
 
 Implemented and verified in this sequence:
 
-1. Shared image/submission/surface types, strict validators, immutable preparation helpers, SDK declarations and contract tests.
-2. Native image DTO/persistence/UI/model projection and actual-engine admission, with exact-target/async-race tests. Preserve existing question/privacy gates and provider/subscription semantics.
-3. Frontend registry/ordered preparation, form/dictation/raw-grading integration, pending-input availability, draft/cancellation/acceptance handling.
-4. Session-body surface boundary/stack using existing UI store and interaction infrastructure.
-5. Documentation, public external fixtures and independent P1/P2 review. Only fix causal findings and add permanent regressions.
-6. Full tests/typecheck/lint/diff checks; strict generated SDK consumer; isolated production/standalone build; payload tracing/private-root/source byte audit; packaged Electron/Chrome smoke with loopback mock, no paid providers or real learner data.
+- Shared image/submission/surface types, strict validators, immutable preparation helpers, SDK declarations and contract tests.
+- Native image DTO/persistence/UI/model projection and actual-engine admission, with exact-target/async-race tests. Preserve existing question/privacy gates and provider/subscription semantics.
+- Frontend registry/ordered preparation, form/dictation/raw-grading integration, pending-input availability, draft/cancellation/acceptance handling.
+- Session-body surface boundary/stack using existing UI store and interaction infrastructure.
+- Documentation, public external fixtures and independent P1/P2 review. Only fix causal findings and add permanent regressions.
+- Full tests/typecheck/lint/diff checks; strict generated SDK consumer; isolated production/standalone build; payload tracing/private-root/source byte audit; packaged Electron/Chrome smoke with loopback mock, no paid providers or real learner data.
 
 Required causal proofs include: path-not-image; image-only user/thinking/answer rendering; distinct thinking/reading placement; native model bytes, not metadata-only images; explicit unsupported-model refusal; raw-answer regrading after deterministic shuffle; invalid hook output; priority/composition; pending readiness refresh; failure/cancel retains drafts; final dictation before capture; stale occurrence/model/plugin/view; hooks that ignore abort; single interception across busy retries/fallback; model retry reuses accepted content; no acceptance callback on refusal; stacked mounted surfaces, correct bounds, one Escape, focus return, no covered-input actions, nested Settings, owner-scoped unload/navigation and late cleanup.
 
 Implementation approval alone did not authorize staging or committing. The human subsequently authorized committing the feature-branch checkpoint; no push or release is authorized here.
 
-## 10. Implementation verification
+## Implementation verification
 
 This increment is implemented and verified alongside the existing Markdown and bounded-question work on the feature branch. Historical verification counts for those earlier increments are separate checkpoints.
 
@@ -585,7 +585,7 @@ Permanent offline regressions cover structural and byte validation, effective-mo
 
 During integration, a real pre-acknowledgment normalization race was reproduced: append-only canonical adoption could duplicate an original optimistic image preview when the server resized it. The human selected the bounded deferral policy in section 6. Its implementation has **11 permanent regressions**, including refused/lost acknowledgments, failed reconciliation and delayed old ACK/GET races; the final delta review found no confirmed P1/P2 issue.
 
-The fresh packaged Electron + Chrome smoke passed **23 assertion groups** across existing and new runtime behavior, with zero page errors, blocked external requests or unexpected HTTP failures. New checks used an ordinary external plugin and genuine native actions—not seeded answers/results or private host imports—to prove:
+The fresh packaged Electron + Chrome smoke passed **23 assertion groups** across existing and new runtime behavior, with zero page errors, blocked external requests or unexpected HTTP failures. New checks used an ordinary external plugin and genuine native actions - not seeded answers/results or private host imports - to prove:
 
 - Canvas PNG bytes are saved and reach actual loopback OpenAI-compatible `image_url` requests.
 - Failed interception preserves the native draft, makes no POST (count **3 → 3**) and notifies no acceptance.
@@ -607,7 +607,7 @@ The fresh packaged Electron + Chrome smoke passed **23 assertion groups** across
 
 Verification used isolated temporary storage and loopback fixtures, not paid providers or real learner data. The earlier wheel-over-transcript-prose follow-up is not claimed fixed by this increment. Broader UI placements, a native send/steer API, model-context hooks and additional surface coverage regions remain deferred. Nothing is staged, committed, pushed or released by this verification.
 
-## 11. Subsequent UI-polish verification — 2026-11-03
+## Subsequent UI-polish verification · 2026-11-03
 
 The human-approved presentation amendment is implemented and verified on `feature/plugin-architecture`, **uncommitted and not released**. It does not change submission interception, grading, image projection or native question authority.
 
@@ -618,19 +618,19 @@ The human-approved presentation amendment is implemented and verified on `featur
 
 Native proofs include accessible-only overlay titles, pinned floating X controls, outer-edge scrolling, transparent showcase content, dimmed **0.8 alpha / 8px blur** versus opaque **1 alpha / no blur**, nested surfaces/menus/dialogs/Settings, focus return and disable cleanup. They also cover self-contained 11px model controls, configured reading typography, the native standard-composer layout, continuous slider dragging (**52 → 44 → 36 → 26 → 16**, same enabled node, no disabled mutations), and all twelve worker status/presentation combinations with application Hint tooltips.
 
-The unchanged knowledge-picker API now uses actual invocation ownership: page/session-surface origins get a main-pane view with interactive sidebar; modal origins retain a full-viewport modal. Eleven native origin/geometry cases cover sidebar configurations, native-control clearance simulations and route expiry. A global-modal picker belongs to its actual owner/widget, **not an unrelated background route**; a causal review finding here was fixed with pending/open regressions and independently re-reviewed. Covered-source retention is proved by hit-testing, unchanged DOM/draft/owner and trusted Tab/Shift+Tab/Find isolation—not by assuming that every cross-region view sets DOM `inert`. Existing modal and session-surface inertness policies remain intact. Reverse programmatic surface-over-picker ordering is a host-integration proof, not a claimed visible browser flow.
+The unchanged knowledge-picker API now uses actual invocation ownership: page/session-surface origins get a main-pane view with interactive sidebar; modal origins retain a full-viewport modal. Eleven native origin/geometry cases cover sidebar configurations, native-control clearance simulations and route expiry. A global-modal picker belongs to its actual owner/widget, **not an unrelated background route**; a causal review finding here was fixed with pending/open regressions and independently re-reviewed. Covered-source retention is proved by hit-testing, unchanged DOM/draft/owner and trusted Tab/Shift+Tab/Find isolation - not by assuming that every cross-region view sets DOM `inert`. Existing modal and session-surface inertness policies remain intact. Reverse programmatic surface-over-picker ordering is a host-integration proof, not a claimed visible browser flow.
 
 Evidence: `/tmp/lh-ui-polish-isolated-package-rPMHuU/source`, `/tmp/lh-ui-polish-tests-final.log`, `/tmp/lh-ui-polish-build.log`, `/tmp/lh-ui-polish-sdk-strict.log`, and `/private/tmp/lh-ui-showcase-native-ssfmL3/result.json` with nine viewport screenshots. Independent source/delta audits reported no remaining confirmed P1/P2. Windows/Linux checks simulate CSS window-control geometry; physical OS chrome, real microphone capture, OS IME, signed installers, paid providers and real-profile installation are not claimed. The separate proposed coding-question UI changes are not part of this checkpoint.
 
-## 12. Generalized page-body surfaces — implemented and verified
+## Generalized page-body surfaces · implemented and verified
 
 **Implemented and verified, uncommitted above `8dd7409` on `feature/plugin-architecture`; not installed or released.** The amended section 8 adds `ctx.ui.openSurface(surface, { signal })` while retaining `openSurface(target, surface, { signal })` for precise native submission/action targeting. No new method or props are added: the UI API remains **14 methods**.
 
-Capture the active page boundary once at invocation: plugin views, native chat, Home and New Draft. Page-body coverage, mounted covered content, page-hide/leave expiry, always-foreground dialogs/Settings and page—not modal-opener—ownership are normative in section 8. Existing headerless floating-X presentation, backgrounds, stacked-content lifecycle and interaction controller/view layers are reused. Private implementation names are `plugin-surface-targets.ts`, `plugin-surfaces.tsx` and `plugin-surface-shell.tsx`; they are not public imports. No new overlay/window manager, global clipping rule or persistence is introduced. Native submission capture, hooks and token exposure remain limited to their existing native chat scope.
+Capture the active page boundary once at invocation: plugin views, native chat, Home and New Draft. Page-body coverage, mounted covered content, page-hide/leave expiry, always-foreground dialogs/Settings and page - not modal-opener - ownership are normative in section 8. Existing headerless floating-X presentation, backgrounds, stacked-content lifecycle and interaction controller/view layers are reused. Private implementation names are `plugin-surface-targets.ts`, `plugin-surfaces.tsx` and `plugin-surface-shell.tsx`; they are not public imports. No new overlay/window manager, global clipping rule or persistence is introduced. Native submission capture, hooks and token exposure remain limited to their existing native chat scope.
 
 UI Showcase's **Surfaces** family now has a direct **Open surface** gallery button using the targetless overload; the explicit native top-bar action, nesting, background, menu and dialog demonstrations remain. The gallery stays **14 methods / 12 families**. This checkpoint is separate from earlier tree/session/UI-polish proofs and includes the previously verified worker-header scroll regression.
 
-### Final gates — 2026-11-04
+### Final gates · 2026-11-04
 
 - **4,045 host tests / 568 suites**, zero failures; **78 plugin tests** (47 Flashcards, 5 Coding Questions, 26 UI Showcase).
 - Whole-project TypeScript, ESLint and whitespace checks passed; ESLint retains only the pre-existing test-fixture `<head>` warning.
@@ -665,7 +665,7 @@ Physical Electron window chrome, real microphone/OS IME, and loading/error/unava
 
 Source: `docs/plugin-tree-contract.md` before documentation cleanup.
 
-## Verification checkpoint — 2026-11-04
+## Verification checkpoint · 2026-11-04
 
 Implemented and verified, **uncommitted on `feature/plugin-architecture` above `bdd0666`,
 not released or installed**. This is separate from all earlier checkpoints.

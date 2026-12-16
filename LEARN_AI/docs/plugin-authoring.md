@@ -36,12 +36,12 @@ explain the exact shapes. Neither requires importing private app runtime modules
 The primary source-development workflow is to **clone into the app's plugins directory
 and build there**. No LearnHarness repository clone is required.
 
-1. Open **Settings → Community plugins**, exit Restricted mode, and use the folder button next to **Installed plugins** in the desktop app. In browser mode, find `plugins/` inside your LearnHarness data folder.
-2. Clone the plugin's repository into `<plugins-directory>/<plugin-id>`. The folder
+- Open **Settings → Community plugins**, exit Restricted mode, and use the folder button next to **Installed plugins** in the desktop app. In browser mode, find `plugins/` inside your LearnHarness data folder.
+- Clone the plugin's repository into `<plugins-directory>/<plugin-id>`. The folder
    name must match `id` in its manifest, which may differ from the repository name.
-3. Follow the project's dependency setup, then run `npm run build` in that folder.
+- Follow the project's dependency setup, then run `npm run build` in that folder.
    The build writes directly to its `dist/`; no additional installation step is needed.
-4. Refresh the list and enable the plugin. Restart LearnHarness after changing
+- Refresh the list and enable the plugin. Restart LearnHarness after changing
    already-loaded code; Refresh discovers packages, not hot-reloaded JavaScript.
 
 For a project that provides a lockfile and build script:
@@ -87,7 +87,7 @@ a plugin.
 | Custom teaching question and editor | `registerQuestionType` + `registerQuestionRenderer`; [question contract](plugin-question-contract.md) |
 | Custom practice problem and editor | `registerProblemType` + `registerProblemRenderer`; [problem contract](plugin-problem-contract.md) |
 | Transform learner input or attach images | `registerSubmissionInterceptor`; [session extensions](plugin-session-extension-contract.md) |
-| Cover the current page body | `ctx.ui.openSurface`; [surface contract](plugin-session-extension-contract.md#8-public-surface-contract) |
+| Cover the current page body | `ctx.ui.openSurface`; [surface contract](plugin-session-extension-contract.md#public-surface-contract) |
 | Render code fences or tool results | `registerCodeBlock`, `registerToolRenderer` below |
 | Display a controlled hierarchy | `ctx.ui.mountTree`; [tree contract](plugin-tree-contract.md) |
 | Convert an uploaded PDF/text file | Frontend `ctx.documents.toMarkdown` below |
@@ -190,10 +190,10 @@ Restart LearnHarness to load updates to already-loaded code.
 Keep the same project layout and build locally. Either copy the completed `dist/` into
 `<plugins-directory>/<plugin-id>/dist/`, or use the portable local installer.
 
-1. Copy `tools/install-plugin-local.mjs` from the extracted authoring skill into your
+- Copy `tools/install-plugin-local.mjs` from the extracted authoring skill into your
    project's `scripts/install-plugin-local.mjs`. In a LearnHarness checkout the same
    helper lives at `scripts/install-plugin-local.mjs`.
-2. Add this script to the plugin's `package.json`, alongside its existing `build` script:
+- Add this script to the plugin's `package.json`, alongside its existing `build` script:
 
    ```json
    {
@@ -203,7 +203,7 @@ Keep the same project layout and build locally. Either copy the completed `dist/
    }
    ```
 
-3. From the plugin project, supply the directory shown in Settings:
+- From the plugin project, supply the directory shown in Settings:
 
    ```sh
    npm run install:local -- "<plugins-directory>"
@@ -257,8 +257,7 @@ with a letter or digit. Display names are ordinary text.
 
 A view mounts only the feature body. The host owns its top bar, title, placed actions,
 overflow and settings gear. `mount(container, signal)` may return cleanup asynchronously;
-departure/replacement/disable aborts its signal. Pass that **per-mount** signal to widgets,
-not only the longer activation signal. Unmount React roots and release events/timers.
+departure/replacement/disable aborts its signal. Pass that **per-mount** signal to widgets. The activation signal lasts longer. Unmount React roots and release events/timers.
 Use scoped CSS/theme variables (`--foreground`, `--background`, `--border`) and safe text
 insertion; shared-page CSS is not sandboxed.
 
@@ -496,7 +495,7 @@ incorrect rows remain neutral. These flags are presentation, not an assessment o
 score schema. No host answer is looked up, correctness computed, grade saved, or mastery
 updated. Combine with badges, Markdown and disclosures as needed. `mountConfidencePicker`
 uses the exact native six stops, rail, ticks and thumb; focused arrow/Home/End keys walk
-stops, and a disabled picker shows “—”. `mountConfidenceReadout` uses the static rail
+stops, and a disabled picker shows “ - ”. `mountConfidenceReadout` uses the static rail
 and percentage without a thumb, including non-stop historical percentages. Neither
 control owns a native confidence record or adds confidence to submission payloads.
 
@@ -577,7 +576,7 @@ A surface can mark a synchronously mounted, visible focusable region with
 `data-plugin-initial-focus`. Existing eligible focus takes precedence, then the marker,
 then fields/headings/frame. No async autofocus retry or focus-on-update is promised.
 Shared modal/menu/Escape/focus ownership follows the [interaction contract](dialog-overlay-contract.md);
-Tab/Shift+Tab do not become browser focus navigation. See the [surface contract](plugin-session-extension-contract.md#8-public-surface-contract)
+Tab/Shift+Tab do not become browser focus navigation. See the [surface contract](plugin-session-extension-contract.md#public-surface-contract)
 for lifetime, stacking, close and return-focus rules.
 
 ### Dedicated settings
@@ -721,7 +720,7 @@ historical presentation. Exact occurrence/saved contract and availability gates 
 explicitly (or explicitly use a configured slot). No silent refresh, unset-model fallback
 or API-key fallback is supplied. `stream(request)` returns native events;
 `complete(request)` returns a native assistant message, including error/abort states.
-Check `stopReason`, not just text.
+Check both the text and `stopReason`.
 
 Requests take `model` (including thinking level), native `context`, explicit
 `purpose: "user" | "background"`, optional allowlisted generation/reasoning/retry
@@ -819,7 +818,7 @@ use `onResync` and fetch state. Release subscriptions on cleanup; avoid recursiv
 
 Before distributing, check types, built package layout, disabled discovery, enable/disable,
 restart, cleanup/late awaits, missing-renderer fallback and data-preserving updates. Test
-native lifecycle paths your feature uses, not only its isolated UI. Prefer disposable
+native lifecycle paths your feature uses and its isolated UI. Prefer disposable
 profiles and loopback providers; do not overwrite an installed app just to test a plugin.
 See [host architecture and testing seams](plugin-architecture.md#testing).
 

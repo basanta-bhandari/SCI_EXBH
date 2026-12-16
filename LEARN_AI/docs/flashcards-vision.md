@@ -30,7 +30,7 @@ This is not one card whose question randomly changes shape. Different cues are s
 
 The generation principle is:
 
-> Search for different reasons the proposition would need to come to mind—not merely different ways to ask for it.
+> Search for different reasons the proposition would need to come to mind - not merely different ways to ask for it.
 
 Paraphrasing a question does not by itself create a useful new cue. Conversely, an answer need not repeat the proposition verbatim: it should answer the particular question accurately while exercising that proposition.
 
@@ -82,7 +82,7 @@ Generation follows LearnHarness's current **cheap model slot** unless the learne
 
 The worker must be able to repair an invalid submission in the same conversation. A failed output validation is feedback for correction, not a reason to discard the context and start over. Runs are bounded, and failure to produce an accepted result must not be presented as successful generation.
 
-Large selections are split into configurable chunks, initially targeting **4,000 estimated input tokens**. The budget concerns the assembled generation context, including reasoning and existing cards, not just the proposition statements. Each proposition has one owning chunk; its work is not split across competing workers. Independent chunks can execute in parallel through host-managed worker execution and shared request admission.
+Large selections are split into configurable chunks, initially targeting **4,000 estimated input tokens**. The budget concerns the assembled generation context, including reasoning and existing cards and proposition statements. Each proposition has one owning chunk; its work is not split across competing workers. Independent chunks can execute in parallel through host-managed worker execution and shared request admission.
 
 If one proposition's complete required context cannot fit the configured budget, preflight reports that explicitly before generation starts. The learner can increase the budget or reduce the selection. Do not silently drop premises, omit targets, or truncate existing cards to make the request fit.
 
@@ -98,9 +98,9 @@ A review presents **one cue/card for a proposition**, not all its cues in succes
 
 The interaction is intentionally familiar and simple:
 
-1. Read the question and attempt recall.
-2. Reveal the answer.
-3. Self-rate with **Again**, **Hard**, **Good**, or **Easy**.
+- Read the question and attempt recall.
+- Reveal the answer.
+- Self-rate with **Again**, **Hard**, **Good**, or **Easy**.
 
 There is no thinking field, typed answer requirement, or agent evaluation in this first version. This is a deliberate narrower interaction than LearnHarness's teaching and adaptive practice sessions.
 
@@ -114,7 +114,7 @@ There are no subdecks or parent-deck limits in version one. Adding nested organi
 
 Scheduling uses **FSRS**, with one scheduling state per **proposition**, not per cue. The rating updates that proposition's schedule. This avoids treating each new cue as an entirely separate fact with its own independent review obligation.
 
-The chosen algorithm reference is **FSRS-6**, pinned to the published `ts-fsrs@5.2.3` implementation. The scheduler will be implemented without a runtime scheduler dependency, retaining the reference's MIT attribution. Version one uses published default parameters; personalized parameter optimization is deferred. Review history is retained independently of that decision.
+The scheduler follows **FSRS-6**, pinned to the published `ts-fsrs@5.2.3` implementation. The scheduler runs without an external scheduling library. Version one uses published default parameters; personalized parameter optimization is deferred. Review history is retained independently of that decision.
 
 Desired retention is one plugin-wide setting, initially **90%**, rather than a separate target or preset for each topic. Higher targets trade more frequent reviews for higher expected retention.
 
@@ -156,7 +156,7 @@ The human removed all Anki integration from v1. There is no export/import UI, pa
 
 The learner can select knowledge they care about, generate genuinely different fact-retrieval cues without managing prompts, and maintain those cues in a familiar hierarchy. They can return for a straightforward spaced-review session without a model call at every answer. Their work remains native to LearnHarness, without an integration dependency on another application.
 
-The success criterion is useful availability of known facts—not card count, duplicated paraphrases, or a mastery label inferred from the graph. The plugin should spend the learner's effort on attempted recall and keep everything around that interaction as bare-bones as possible.
+The success criterion is useful availability of known facts - not card count, duplicated paraphrases, or a mastery label inferred from the graph. The plugin should spend the learner's effort on attempted recall and keep everything around that interaction as bare-bones as possible.
 
 ## Implementation notes
 
@@ -172,4 +172,4 @@ Resolving these must preserve the distinctions that motivate the plugin: underst
 
 ## Conceptual foundations
 
-This vision applies the teaching/practice/world-model distinction articulated in the human's *How I Learn Difficult Things With AI* and *The learning harness — canonical articulation* (2026-10-05), together with the subsequent direct product decisions for Flashcards. It is intentionally narrower than the broader assessment-and-adaptive-practice direction described there.
+This vision applies the teaching/practice/world-model distinction articulated in the human's *How I Learn Difficult Things With AI* and *The learning harness, canonical articulation* (2026-10-05), together with the subsequent direct product decisions for Flashcards. It is intentionally narrower than the broader assessment-and-adaptive-practice direction described there.

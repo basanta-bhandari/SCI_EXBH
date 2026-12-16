@@ -452,9 +452,9 @@ export type PluginAgentTool = {
 - [prepareArguments](#pluginagenttool-preparearguments)
 - [resultSchema](#pluginagenttool-resultschema)
 - [formatResult](#pluginagenttool-formatresult)
-- [kind](#pluginagenttool-kind) — 2 signatures/variants
-- [execute](#pluginagenttool-execute) — 2 signatures/variants
-- [endRun](#pluginagenttool-endrun) — 2 signatures/variants
+- [kind](#pluginagenttool-kind) · 2 signatures/variants
+- [execute](#pluginagenttool-execute) · 2 signatures/variants
+- [endRun](#pluginagenttool-endrun) · 2 signatures/variants
 
 ### PluginAgentTool name
 

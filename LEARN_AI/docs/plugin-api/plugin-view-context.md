@@ -4,15 +4,15 @@
 
 [API index](README.md) · [Session view context](../plugin-view-context.md)
 
-- [EditorState](#editorstate) — supporting declaration
-- [Immutable](#immutable) — supporting declaration
-- [ImmutableJson](#immutablejson) — supporting declaration
+- [EditorState](#editorstate) · supporting declaration
+- [Immutable](#immutable) · supporting declaration
+- [ImmutableJson](#immutablejson) · supporting declaration
 - [PluginNativeQuestionViewDraft](#pluginnativequestionviewdraft)
 - [PluginSessionViewContext](#pluginsessionviewcontext)
 - [PluginSessionViewInput](#pluginsessionviewinput)
-- [ProblemInput](#probleminput) — supporting declaration
-- [QuestionInput](#questioninput) — supporting declaration
-- [Target](#target) — supporting declaration
+- [ProblemInput](#probleminput) · supporting declaration
+- [QuestionInput](#questioninput) · supporting declaration
+- [Target](#target) · supporting declaration
 
 ## EditorState
 
@@ -31,7 +31,7 @@ type EditorState = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [status](#editorstate-status) — 2 signatures/variants
+- [status](#editorstate-status) · 2 signatures/variants
 - [value](#editorstate-value)
 
 ### EditorState status
@@ -348,12 +348,12 @@ export type PluginSessionViewInput = Target<"text"> | (Target<"answer"> & {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [expanded](#pluginsessionviewinput-expanded) — 5 signatures/variants
-- [revealed](#pluginsessionviewinput-revealed) — 3 signatures/variants
-- [available](#pluginsessionviewinput-available) — 3 signatures/variants
-- [draft](#pluginsessionviewinput-draft) — 4 signatures/variants
-- [draft.thinking](#pluginsessionviewinput-draftthinking) — 3 signatures/variants
-- [input](#pluginsessionviewinput-input) — 2 signatures/variants
+- [expanded](#pluginsessionviewinput-expanded) · 5 signatures/variants
+- [revealed](#pluginsessionviewinput-revealed) · 3 signatures/variants
+- [available](#pluginsessionviewinput-available) · 3 signatures/variants
+- [draft](#pluginsessionviewinput-draft) · 4 signatures/variants
+- [draft.thinking](#pluginsessionviewinput-draftthinking) · 3 signatures/variants
+- [input](#pluginsessionviewinput-input) · 2 signatures/variants
 - [draft.answer](#pluginsessionviewinput-draftanswer)
 - [draft.readingThinking](#pluginsessionviewinput-draftreadingthinking)
 - [draft.submission](#pluginsessionviewinput-draftsubmission)

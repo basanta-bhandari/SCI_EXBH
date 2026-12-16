@@ -1,6 +1,6 @@
 # Teaching extension example
 
-A deliberately small developer fixture for existing lessons—not an independent
+A deliberately small developer fixture for existing lessons - not an independent
 flashcard feature or a code-execution/learner-answer system.
 
 Copy this directory into the plugins directory shown in **Settings → Community plugins**,
@@ -12,10 +12,10 @@ or place it in `dist/data/`. It is never installed/enabled automatically.
 
 In a teacher or practice session:
 
-1. Explicitly ask to try the teaching-extension echo tool. It returns a native Pi result
+- Explicitly ask to try the teaching-extension echo tool. It returns a native Pi result
    with a custom transcript card; no additional model request is made by the tool.
-2. Ask for a `plugin-note` fenced block. Its body is rendered with plain DOM/textContent.
-3. Explicitly ask for the **background-worker example** about a topic. The teacher calls
+- Ask for a `plugin-note` fenced block. Its body is rendered with plain DOM/textContent.
+- Explicitly ask for the **background-worker example** about a topic. The teacher calls
    `teaching_extension_note`, which returns a dispatch acknowledgement immediately.
    A small native worker writes a note and submits a schema/semantically validated result;
    the result arrives later through the existing lesson delivery pipeline.

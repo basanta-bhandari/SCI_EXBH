@@ -247,8 +247,3 @@ cross-platform behavior. This project has no `test:native` script.
 See the [example map](../../docs/plugin-examples.md),
 [authoring guide](../../docs/plugin-authoring.md) and
 [API reference](../../docs/plugin-api/README.md).
-
-## License
-
-AGPL-3.0-only. See [`LICENSE`](LICENSE) and [`THIRD-PARTY.md`](THIRD-PARTY.md)
-for the bundled capture library's attribution.

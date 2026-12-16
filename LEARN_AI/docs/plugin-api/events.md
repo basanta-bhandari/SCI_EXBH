@@ -4,9 +4,9 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [ServerEvent](#serverevent) — supporting declaration
-- [ServerEvents](#serverevents) — supporting declaration
-- [ServerEventType](#servereventtype) — supporting declaration
+- [ServerEvent](#serverevent) · supporting declaration
+- [ServerEvents](#serverevents) · supporting declaration
+- [ServerEventType](#servereventtype) · supporting declaration
 
 ## ServerEvent
 
@@ -136,7 +136,7 @@ chatId: string;
 ### ServerEvents "jobs-changed"
 
 A job record changed (dispatch, progress, settle, abort, recovery).
-chatId when known — consumers that own one chat filter on it.
+chatId when known · consumers that own one chat filter on it.
 
 ```ts
 "jobs-changed": {

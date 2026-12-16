@@ -1,6 +1,6 @@
 # LearnHarness plugin authoring skill
 
-This is the **whole skill**, not just its `SKILL.md` instructions. The downloaded
+This package contains the complete skill. The downloaded
 `learnharness-plugins/` folder contains indexed Markdown documentation, a complete
 API reference, canonical official-plugin source projects, Hello and focused no-build
 recipes, and the type-only public API SDK. No repository clone or internet connection is needed
@@ -9,9 +9,9 @@ configured connection and may incur cost when explicitly run.
 
 ## Give it to your coding agent
 
-1. In LearnHarness, open **Settings → Community plugins → Download authoring skill**.
-2. Extract the ZIP somewhere writable. Keep the entire `learnharness-plugins/` folder.
-3. Give your coding agent the folder path and this instruction:
+- In LearnHarness, open **Settings → Community plugins → Download authoring skill**.
+- Extract the ZIP somewhere writable. Keep the entire `learnharness-plugins/` folder.
+- Give your coding agent the folder path and this instruction:
 
    > Read `/path/to/learnharness-plugins/SKILL.md`. Use the bundled documentation,
    > examples and API types to help me build a LearnHarness plugin. Ask me about
@@ -65,7 +65,6 @@ forward compatibility or change the host's compatibility rules.
   exports; TypeScript projects must supply its declared peer dependencies during
   development. The app never installs dependencies for a plugin.
 - `bundle.json`: version information for these exact materials.
-- `LICENSE`: the existing LearnHarness AGPL license, including for the example code.
 
 Keep these directories together. Build dependencies are not bundled. Some included
 source-project tests require a LearnHarness checkout or an explicitly supplied host;

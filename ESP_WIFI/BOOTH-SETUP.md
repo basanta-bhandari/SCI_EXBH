@@ -14,13 +14,13 @@ For a clone with the virtual environment from the README, substitute
 
 ## Arch Linux
 
-1. Plug the ESP32 into the exhibition computer with a USB data cable. Check
+- Plug the ESP32 into the exhibition computer with a USB data cable. Check
    `ls -l /dev/ttyUSB*`. If the port is owned by `uucp` and the exhibition
    account lacks serial access, run `sudo usermod -aG uucp "$USER"` once, then
    sign out and back in.
-2. From the dashboard directory, run `python3 dashboard.py --install-autostart`
+- From the dashboard directory, run `python3 dashboard.py --install-autostart`
    under the exhibition account.
-3. Sign out and back in to test login startup. The dashboard waits for the board
+- Sign out and back in to test login startup. The dashboard waits for the board
    and opens the default browser when the first board message arrives.
 
 For an immediate test from a terminal, run `python3 dashboard.py --open-browser`.
@@ -28,12 +28,12 @@ Stop that terminal instance with Ctrl+C before testing login startup.
 
 ## Windows 11 fallback
 
-1. Plug in the ESP32 and check **Device Manager → Ports (COM & LPT)** for the
+- Plug in the ESP32 and check **Device Manager → Ports (COM & LPT)** for the
    CH340. Confirm Python is available with `py --version`. Use `python` in the
    following commands if that's how Python is installed on the booth computer.
-2. In the dashboard directory, run `py dashboard.py --install-autostart` under
+- In the dashboard directory, run `py dashboard.py --install-autostart` under
    the exhibition account. This adds a startup entry for that account.
-3. Sign out and back in to test login startup. The first board message opens
+- Sign out and back in to test login startup. The first board message opens
    the dashboard in the default browser.
 
 For an immediate test, use `py dashboard.py --open-browser`. If more than one

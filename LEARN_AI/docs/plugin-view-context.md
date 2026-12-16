@@ -1,4 +1,4 @@
-# Whole-session view context for actions — API v1
+# Whole-session view context for actions · API v1
 
 Whole-session read-only context is general infrastructure, not a Drawing Pad-specific
 or current-question-only API. This describes the matching source/build. Use the downloaded skill's `bundle.json` to identify the
@@ -41,7 +41,7 @@ acquire a host session snapshot. Plugin-owned views retain their owner/view iden
 their owning plugin already owns their private state. There is no automatic serializer
 for arbitrary plugin DOM or a new plugin-view context-provider protocol.
 
-## Whole view, not just a submission
+## Full view context
 
 `PluginSessionViewContext` contains:
 

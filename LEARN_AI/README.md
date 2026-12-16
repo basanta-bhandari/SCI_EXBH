@@ -1,45 +1,27 @@
-# LEARN_AI · Tutor
+# Tutor
 
-An AI tutor that does more than answer questions. It checks what you already
-understand, maps the ideas you need to reach your goal, teaches one reasoning
-step at a time, and keeps a **knowledge graph** of what you've learned across
-sessions. [Why it's not just a chatbot →](docs/booth/why-not-a-chatbot.md)
+Ask a question, test what you know and follow a lesson built around your answers. The topic map keeps connections between lessons.
 
-## Run
+[Illustrated guide](../guide.pdf) · [Screenshots](docs/assets/guide) · [Settings and files](docs/getting-started.md)
 
-```sh
-./start.sh            # → http://localhost:3000
-./start.sh --rebuild  # after pulling new code
-```
+## Start
 
-The first run needs internet and takes a few minutes (`npm ci` + build).
-After that it starts in seconds. Needs **Node.js 22+** (`sudo pacman -S nodejs npm`).
+Run `./start.sh` from this folder and open <http://localhost:3000>. Use Node.js 22 or later. The first installation needs internet. An existing build starts directly. Restore the temporarily removed project notices before rebuilding.
 
-## First-time setup (in the app)
+## Connect a model
 
-1. **Settings → Providers** → paste an API key:
-   - **Google** = Gemini key
-   - **OpenRouter** key
-   - **Hack Club AI** (or any OpenAI-compatible server): **+ Add a provider → Custom endpoint**,
-     enter the full base URL *including* `/v1`, choose *API key*, paste the key.
-2. **Settings → Agent** → pick the **Strong**, **Cheap** and **Vision** models.
-   Nothing runs until these are set.
-3. Close Settings, type a topic in the input box, and choose **Teach** or **Practice**.
+Open **Settings → Providers**. For Google or OpenRouter, add the matching API key.
 
-Keys are stored only on this machine in `data/` (git-ignored). Never in the
-repo, never sent to the browser. **After the exhibition, delete `data/`** to wipe the keys and sessions.
+For **Hack Club AI**, create a key at [Hack Club AI](https://ai.hackclub.com/). Choose **Add a provider → Custom endpoint → Use Hack Club AI proxy**. Check that the address is `https://ai.hackclub.com/proxy/v1` and **API key** is selected. Paste the key and click **Connect**.
 
-## Show at the booth
+For another compatible server, enter the full base URL including any path such as `/v1`. Choose **Keyless** or **API key**. If the server cannot list its models, enter their IDs separated by commas. Select the provider row to edit it later.
 
-- **Plan**: start a Teach session, answer the opening questions, then click the plan chip to see the dependency map.
-- **Teaching**: accept the plan. Each step pairs an explanation with a check.
-- **Knowledge graph**: Home in the sidebar shows the graph of everything learned.
+Choose the **Strong**, **Cheap** and **Vision** models under **Settings → Agent**. Use a test question before the exhibition. Keep keys, authentication files and the local data folder private.
 
-## Credits
+## Try a lesson
 
-Tutor is a modified fork of **[LearnHarness](https://github.com/amosblomqvist/learnharness)**
-by Amos Blomqvist ([learnharness.ai](https://learnharness.ai)), licensed under the
-**GNU AGPL-3.0** (see [`LICENSE`](LICENSE)). The modified source is this folder:
-<https://github.com/basanta-bhandari/SCI_EXBH/tree/main/LEARN_AI>.
-The upstream README is kept at [`docs/UPSTREAM-README.md`](docs/UPSTREAM-README.md).
-Fonts: JetBrains Mono and Source Sans 3 (SIL OFL, `app/fonts/OFL.txt`).
+Choose **Teach** and ask why a Wi-Fi signal changes when a person walks past. Answer the opening questions. Open the plan to see which ideas depend on one another. Accept the route or ask for a change.
+
+Use **Practice** for a problem. Open **Home** to explore the topic map. To review short questions later, enable **Flashcards** in **Settings → Core plugins**.
+
+[Lesson example](docs/booth/why-not-a-chatbot.md) · [Technical reference](docs/README.md)

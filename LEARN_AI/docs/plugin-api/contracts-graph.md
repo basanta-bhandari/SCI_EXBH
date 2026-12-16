@@ -4,16 +4,16 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [Cluster](#cluster) — supporting declaration
+- [Cluster](#cluster) · supporting declaration
 - [CoverageEntry](#coverageentry)
-- [EmissionStats](#emissionstats) — supporting declaration
+- [EmissionStats](#emissionstats) · supporting declaration
 - [GraphChain](#graphchain)
-- [GraphEdge](#graphedge) — supporting declaration
+- [GraphEdge](#graphedge) · supporting declaration
 - [GraphNode](#graphnode)
 - [GraphSnapshot](#graphsnapshot)
 - [NotesSource](#notessource)
 - [Position](#position)
-- [ProvenancePoint](#provenancepoint) — supporting declaration
+- [ProvenancePoint](#provenancepoint) · supporting declaration
 - [SessionCheckpoint](#sessioncheckpoint)
 
 ## Cluster
@@ -95,7 +95,7 @@ chatId: string;
 
 ### CoverageEntry fp
 
-sha256 of the message's view lines — "covered" means exactly this.
+sha256 of the message's view lines · "covered" means exactly this.
 
 ```ts
 fp: string;
@@ -103,7 +103,7 @@ fp: string;
 
 ### CoverageEntry tokens
 
-chars/4 estimate of the message's view — display + budgeting.
+chars/4 estimate of the message's view · display + budgeting.
 
 ```ts
 tokens: number;
@@ -111,7 +111,7 @@ tokens: number;
 
 ### CoverageEntry foldedAt
 
-ISO — when this message's last extraction run merged.
+ISO · when this message's last extraction run merged.
 
 ```ts
 foldedAt: string;
@@ -205,7 +205,7 @@ id: string;
 
 ### GraphChain premises
 
-Node ids of the argument's premises — at least one, jointly
+Node ids of the argument's premises · at least one, jointly
 sufficient. Extractor-local at the wire; node ids after resolution.
 
 ```ts
@@ -222,7 +222,7 @@ conclusion: string;
 
 ### GraphChain provenance
 
-Every (chat, message) point where this argument was asserted —
+Every (chat, message) point where this argument was asserted ·
 unioned across assertion lines at read time.
 
 ```ts
@@ -304,9 +304,9 @@ id: string;
 
 ### GraphNode name
 
-A very short label for the node — a compact handle like a glossary
+A very short label for the node · a compact handle like a glossary
 headword ("Will to power", "Divine command theory"): what the graph
-shows at a glance. Presentational only — not unique, not an identity
+shows at a glance. Presentational only · not unique, not an identity
 key, never precise: the statement carries the precision. Set at
 creation (first line defines); a link-append never changes it.
 
@@ -316,7 +316,7 @@ name: string;
 
 ### GraphNode statement
 
-The minimal proposition — one true, self-contained statement, at
+The minimal proposition · one true, self-contained statement, at
 full precision. The IDENTITY ANCHOR: the auditor recognizes a
 re-encounter by judgment against this (link-or-create), not by
 string matching. Shown in the detail card; the canvas label is the
@@ -329,7 +329,7 @@ statement: string;
 ### GraphNode aliases
 
 Verbatim phrasings sessions used for this proposition (the identity
-audit trail — how the world said what the node says).
+audit trail · how the world said what the node says).
 
 ```ts
 aliases: string[];
@@ -404,7 +404,7 @@ nodes: GraphNode[];
 ### GraphSnapshot propositions
 
 The STORED proposition nodes alone (no derived implication nodes)
-— the stored truth, like `chains`: consumers that read the world
+· the stored truth, like `chains`: consumers that read the world
 (the chain table) take this list, never the canvas image.
 
 ```ts
@@ -446,7 +446,7 @@ impLinks: Array<{
 ### GraphSnapshot chains
 
 The STORED reasoning chains (merged by (premises, conclusion) at
-read): the chain table's and the practice pipeline's input — they
+read): the chain table's and the practice pipeline's input · they
 read the truth, never the derived fan-out.
 
 ```ts
@@ -464,7 +464,7 @@ sessions: Record<string, string>;
 ### GraphSnapshot fileSources
 
 srcId → file path, for every IMPORTED NOTES file that touched the
-graph (the format-agnostic front door): a static provenance entry —
+graph (the format-agnostic front door): a static provenance entry ·
 the detail card shows the path as plain text, not a link.
 
 ```ts
@@ -482,10 +482,10 @@ nodeSessions: Record<string, string[]>;
 ### GraphSnapshot clusters
 
 Birth-session communities (core/session-clusters.ts: each
-proposition joins the cluster of the session that birthed it —
+proposition joins the cluster of the session that birthed it ·
 session provenance, no Louvain, no embeddings), MIN_CLUSTER_SIZE
-≥ 3 as the hull presentation rule. Propositions only — implication
-nodes are never partitioned. Purely provenance-derived — never
+≥ 3 as the hull presentation rule. Propositions only · implication
+nodes are never partitioned. Purely provenance-derived · never
 depends on layout.
 
 ```ts
@@ -495,7 +495,7 @@ clusters: Cluster[];
 ### GraphSnapshot positions
 
 Resting layout positions per node id, when a positions ledger
-exists (core/layout.ts settle writes it). Absent on a fresh graph —
+exists (core/layout.ts settle writes it). Absent on a fresh graph ·
 the view then falls back to its own one-shot forceAtlas2 pass.
 
 ```ts
@@ -545,7 +545,7 @@ filePath: string;
 
 ### NotesSource importedAt
 
-ISO — when this file was imported (the checkpoint's foldedAt).
+ISO · when this file was imported (the checkpoint's foldedAt).
 
 ```ts
 importedAt: string;
@@ -563,7 +563,7 @@ contentFp?: string;
 
 ### NotesSource extractions
 
-The run's usage log — same append-only discipline as
+The run's usage log · same append-only discipline as
 ChatRecord.extractions, idempotent per startedAt.
 
 ```ts
@@ -622,7 +622,7 @@ export interface ProvenancePoint {
 
 ### ProvenancePoint chatId
 
-The chat this point anchors to — or a notes source id ("src_…"):
+The chat this point anchors to · or a notes source id ("src_…"):
 imports carry no message anchors (provenance is the file itself,
 recorded through the mapping line + the source record).
 
@@ -640,8 +640,8 @@ messageId: string;
 
 Public SDK type, exported as `SessionCheckpoint`. Import with `import type`; the SDK has no runtime exports.
 
-sessions.jsonl line — the emission checkpoint for one chat (which chats
-have been folded, and through which updatedAt — never fold twice).
+sessions.jsonl line · the emission checkpoint for one chat (which chats
+have been folded, and through which updatedAt · never fold twice).
 
 ```ts
 export interface SessionCheckpoint {

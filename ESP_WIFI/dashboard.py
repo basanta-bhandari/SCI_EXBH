@@ -16,6 +16,7 @@ import threading
 import time
 import webbrowser
 
+import ripple
 import serial
 from serial.tools import list_ports
 
@@ -40,11 +41,14 @@ VISIT_FIELDS = (
 class Monitor:
     def __init__(self, diagnostics):
         self.lock = threading.Lock()
+        self.sensor = ripple.Monitor()
+        self.reference = None
         self.diagnostics = diagnostics
         self.telem = {}
         self.stations = {}
         self.visits = deque(maxlen=25)
         self.ticks = deque(maxlen=30)
+        self.simulation = False
         self.connected = False
         self.status = "Waiting for the ESP32 USB connection."
         self.last = None
@@ -66,8 +70,21 @@ class Monitor:
                 self.stations.clear()
                 self.ticks.clear()
                 self.last = None
+                self.sensor = ripple.Monitor()
+                self.reference = None
 
     def read_line(self, line):
+        if line == "SEARCH" or line.startswith(("A,", "C,", "R,")):
+            with self.lock:
+                if self.sensor.slow:
+                    self.sensor = ripple.Monitor()
+                    self.reference = None
+                try:
+                    self.sensor.feed(line, time.monotonic())
+                except (ValueError, OverflowError):
+                    return False
+                self.status = "Ripple firmware detected. Open the Sensing tab."
+            return True
         if line == "ERROR: ESP32 failed to start the access point.":
             message = line.removeprefix("ERROR: ")
             self.connection(True, message, clear=True)
@@ -126,6 +143,15 @@ class Monitor:
                     history.popleft()
             for mac in self.stations.keys() - seen:
                 del self.stations[mac]
+            # Keep a single reference through changes in station order.
+            # Mixing two transmitters would produce false movement.
+            if restarted or resumed or self.reference not in seen:
+                self.reference = next(iter(self.stations), None)
+                self.sensor = ripple.Monitor(slow=True)
+            channel = telem.get("channel")
+            if self.reference and channel:
+                strength = self.stations[self.reference][1][-1][1]
+                self.sensor.feed(f"R,{strength},{channel}", now)
             save_due = (restarted or resumed or self.last_save is None or
                         now - self.last_save >= 5)
             if save_due:
@@ -174,12 +200,36 @@ class Monitor:
             hz = 0
             if fresh and len(self.ticks) > 1 and self.ticks[-1] > self.ticks[0]:
                 hz = round((len(self.ticks) - 1) / (self.ticks[-1] - self.ticks[0]), 2)
-            return {"telem": self.telem if fresh else {}, "stations": stations,
+            return {"simulation": self.simulation,
+                    "ripple": not self.simulation and not self.sensor.slow and bool(self.sensor.mode),
+                    "telem": self.telem if fresh else {}, "stations": stations,
                     "visits": list(self.visits), "serial_ok": self.connected,
                     "fresh": fresh, "status": self.status, "hz": hz,
                     "saved": self.saved, "save_error": self.save_error,
                     "portal": PORTAL, "history_seconds": HISTORY_SECONDS,
                     "variation_seconds": VARIATION_SECONDS}
+
+
+def replay(monitor):
+    """Feed synthetic signal samples only. Never touch a serial port or saved data."""
+    start = time.monotonic()
+    index = -300
+    while True:
+        now = time.monotonic()
+        while start + index / 10 <= now:
+            offset = (0, 6, -4, 3, -6)[index % 5] if index % 160 >= 110 else index % 2
+            with monitor.lock:
+                at = start + index / 10
+                monitor.sensor.feed(f"R,{-54 + offset},6", at)
+                if index % 10 == 0:
+                    second = index // 10 + 30
+                    wifi = [max(0, 12 - abs(i - 7 - second % 4) * 3) for i in range(16)]
+                    ble = [int(i == 4 + second % 5) for i in range(16)]
+                    fields = [second * 1000, 1000, 6, 1, 1, 4, sum(wifi) - 4, 7, -94]
+                    channels = [0, 2, 0, 0, 1, 4, 2, 0, 0, 1, 3, 0, 0, 0]
+                    monitor.sensor.feed("A," + ",".join(map(str, fields + channels + wifi + ble)), at)
+            index += 1
+        time.sleep(0.05)
 
 
 def read_serial(monitor, port, open_browser):
@@ -291,8 +341,26 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def do_POST(self):
+        origins = {f"http://{host}:{self.server.server_port}" for host in ("127.0.0.1", "localhost")}
+        if self.path != "/calibrate" or self.headers.get("Origin") not in origins:
+            self.send_error(403)
+            return
+        with self.server.monitor.lock:
+            self.server.monitor.sensor.calibrate(30)
+        self.send_response(204)
+        self.end_headers()
+
     def do_GET(self):
-        if self.path == "/data":
+        if self.path == "/ripple":
+            body = self.server.ripple
+            content_type = "text/html; charset=utf-8"
+        elif self.path == "/api":
+            with self.server.monitor.lock:
+                data = self.server.monitor.sensor.snapshot(time.monotonic())
+            body = json.dumps(data).encode()
+            content_type = "application/json"
+        elif self.path == "/data":
             body = json.dumps(self.server.monitor.snapshot()).encode()
             content_type = "application/json"
         elif self.path == "/":
@@ -325,6 +393,7 @@ def main():
     parser.add_argument("http_port", nargs="?", type=int, default=8090)
     parser.add_argument("--open-browser", action="store_true",
                         help="open the host's default browser on the first live telemetry packet")
+    parser.add_argument("--demo", action="store_true", help="show synthetic signal data without USB")
     startup = parser.add_mutually_exclusive_group()
     startup.add_argument("--install-autostart", action="store_true",
                          help="start the dashboard automatically at Linux or Windows login")
@@ -332,6 +401,8 @@ def main():
                          help="remove the current user's dashboard startup entry")
     parser.add_argument("--diagnostics", type=Path, help="override the board diagnostics file")
     args = parser.parse_args()
+    if args.demo and (args.install_autostart or args.remove_autostart):
+        parser.error("Demo mode is for a single run only.")
     if args.remove_autostart:
         try:
             remove_autostart()
@@ -353,6 +424,7 @@ def main():
     monitor = Monitor(args.diagnostics or default_diagnostics_path())
     with LocalServer(("127.0.0.1", args.http_port), Handler) as server:
         server.monitor = monitor
+        server.ripple = (PROJECT / "ripple.html").read_bytes()
         server.page = (PROJECT / "dashboard.html").read_bytes()
         url = f"http://127.0.0.1:{server.server_port}/"
         print(f"Dashboard at {url} using serial {args.serial_port}", flush=True)
@@ -360,8 +432,18 @@ def main():
         def open_browser():
             webbrowser.open(url)
 
-        threading.Thread(target=read_serial, daemon=True, args=(
-            monitor, args.serial_port, open_browser if args.open_browser else None)).start()
+        if args.demo:
+            monitor.status = "Demo mode. USB is off. Select Sensing to see sample readings."
+            monitor.saved = None
+            monitor.simulation = True
+            server.ripple = server.ripple.replace(b'>Ripple<', b'>Ripple (simulation)<')
+            url += "#sensing"
+            threading.Thread(target=replay, daemon=True, args=(monitor,)).start()
+            if args.open_browser:
+                threading.Thread(target=open_browser, daemon=True).start()
+        else:
+            threading.Thread(target=read_serial, daemon=True, args=(
+                monitor, args.serial_port, open_browser if args.open_browser else None)).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:

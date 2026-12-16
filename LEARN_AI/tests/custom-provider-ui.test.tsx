@@ -50,3 +50,15 @@ test("model controls use approved effort labels, right-align Save limits, and gr
 	const children = Array.from(element("custom-endpoint-editor").children); assert.ok(children.indexOf(help) > children.indexOf(element("custom-pins")));
 	assert.match(help.textContent ?? "", /do not resize backend context/); assert.match(help.textContent ?? "", /Off may not disable/);
 });
+
+for (const setup of [false, true]) {
+	test(`${setup ? "Setup" : "Settings"} prefills an editable Hack Club proxy and requires a key before connecting`, async () => {
+		await mount(setup);
+		await click("custom-hack-club");
+		const url = element("custom-baseurl-input") as HTMLInputElement;
+		assert.equal(url.value, "https://ai.hackclub.com/proxy/v1");
+		assert.ok(!url.disabled && !url.readOnly);
+		assert.equal(element("custom-key-input").getAttribute("type"), "password");
+		assert.ok((element("custom-save") as HTMLButtonElement).disabled);
+	});
+}

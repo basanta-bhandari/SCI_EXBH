@@ -73,7 +73,34 @@ details .details{padding:0 14px 14px}
  .tile dd{font-size:21px}.reading{font-size:22px}}
 </style>
 </head>
-<body><main>
+<style>
+.booth-nav{display:flex;gap:8px;justify-content:center;background:#10171e;padding:10px}
+.booth-nav a{font:600 14px system-ui;color:#bbc9d6;padding:9px 20px;border-radius:7px;text-decoration:none}
+.booth-nav a[aria-current=true]{background:#91edce;color:#102d29}
+#sensor{width:100%;height:calc(100dvh - 62px);border:0;display:block}
+#sensor[hidden],main[hidden]{display:none}
+</style>
+<body>
+<nav class="booth-nav" aria-label="Experiment">
+<strong hidden id="sim" style="align-self:center;color:#ffd176">SIMULATION</strong>
+<a href="#wifi">Wi-Fi awareness</a><a href="#sensing">Sensing</a>
+</nav>
+<iframe hidden id="sensor" title="Ripple room and radio experiments"></iframe>
+<script>
+function selectExperiment(){
+  const sensing = location.hash === '#sensing';
+  const frame = document.getElementById('sensor');
+  document.querySelector('main').hidden = sensing;
+  frame.hidden = !sensing;
+  if(sensing && !frame.src) frame.src = '/ripple';
+  if(!sensing) frame.removeAttribute('src');
+  for(const link of document.querySelectorAll('.booth-nav a'))
+    link.setAttribute('aria-current', String(link.hash === (sensing ? '#sensing' : '#wifi')));
+}
+addEventListener('hashchange',selectExperiment);
+addEventListener('DOMContentLoaded',selectExperiment);
+</script>
+<main>
 <header class="hero">
   <div class="hero-top">
     <span class="kicker">SCI_EXBH &middot; Science exhibition</span>
@@ -84,7 +111,8 @@ details .details{padding:0 14px 14px}
 </header>
 
 <p class="join">
-  <b>&raquo;</b> Join <b id="ssid">Free_Public_WiFi</b> on any phone / laptop.
+  <b>Demo network.</b> Opening the portal automatically shares browser details with this screen.
+  Use a team phone or ask permission first. Join <b id="ssid">Free_Public_WiFi</b>.
   If the sign-in popup doesn't appear (common on Samsung / newer Android),
   open a browser and go to <code id="portal">http://192.168.4.1/</code>.
 </p>
@@ -99,12 +127,12 @@ details .details{padding:0 14px 14px}
 <div class="cols">
   <section aria-labelledby="signal-title">
     <h2 id="signal-title">// Live Wi-Fi signal &middot; motion</h2>
-    <p>Each card = one connected device. RSSI (dBm) is measured by the ESP32; "motion" is the standard deviation of the last ~4&thinsp;s of RSSI samples &mdash; bodies moving near the radio perturb multipath, so jitter rises.</p>
+    <p>Each card shows one device. The board measures signal strength in dBm. Jitter shows how much it varied over eight seconds. Movement and interference can both cause changes.</p>
     <div class="stations" id="stations"></div>
   </section>
   <section aria-labelledby="visits-title">
     <h2 id="visits-title">// Portal device reports</h2>
-    <p>Each card = one browser that loaded the portal. Click to expand the full fingerprint.</p>
+    <p>Each card shows a report from the portal. Open it to inspect the shared details.</p>
     <div class="visits" id="visits"></div>
   </section>
 </div>
@@ -205,7 +233,9 @@ details .details{padding:0 14px 14px}
   function render(data) {
     var telem = data.telem, saved = data.saved, status = byId('status');
     status.setAttribute('data-live', data.fresh);
-    set('status', data.fresh ? 'LIVE' : data.serial_ok ? 'waiting' : 'USB offline');
+    byId("sim").hidden = !data.simulation;
+    document.querySelector('.join').hidden = data.simulation || data.ripple;
+    set('status', data.simulation ? 'simulation' : data.ripple ? 'sensing' : data.fresh ? 'LIVE' : data.serial_ok ? 'waiting' : 'USB offline');
     set('connection', data.fresh ?
       'ESP32 connected over USB' + (telem.build ? ' · firmware ' + telem.build : '') :
       data.status);

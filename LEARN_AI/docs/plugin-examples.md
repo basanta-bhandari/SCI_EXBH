@@ -117,25 +117,25 @@ do not install the four reserved-ID references.
 Start with the [README](../plugins/flashcards/README.md) for generation, deck membership,
 review/practice distinctions and the data lifecycle.
 
-1. [`src/main.js`](../plugins/flashcards/src/main.js): view/action/settings
+- [`src/main.js`](../plugins/flashcards/src/main.js): view/action/settings
    registrations, controlled host widgets, explicit graph/file confirmation,
    `ctx.documents.toMarkdown` and frontend/backend calls.
-2. [`src/library-tree.js`](../plugins/flashcards/src/library-tree.js): logical items
+- [`src/library-tree.js`](../plugins/flashcards/src/library-tree.js): logical items
    versus tree occurrences, selection, stable rich content and local editing state.
    Then [`src/review.js`](../plugins/flashcards/src/review.js) for surface/content
    lifetime separation and keyboard-aware review controls.
-3. [`src/backend.cjs`](../plugins/flashcards/src/backend.cjs): public learning reads,
+- [`src/backend.cjs`](../plugins/flashcards/src/backend.cjs): public learning reads,
    worker registration/start/subscribe/wait, validation, cancellation and durable
    outcome application. [`src/file-generation.cjs`](../plugins/flashcards/src/file-generation.cjs)
    and [`src/generation-prompts.cjs`](../plugins/flashcards/src/generation-prompts.cjs)
    separate chunking/protocol mechanics from model instructions.
-4. [`src/store.cjs`](../plugins/flashcards/src/store.cjs) for plugin-owned persistence;
+- [`src/store.cjs`](../plugins/flashcards/src/store.cjs) for plugin-owned persistence;
    [`src/scheduler.cjs`](../plugins/flashcards/src/scheduler.cjs),
    [`src/statistics.cjs`](../plugins/flashcards/src/statistics.cjs),
    [`src/dashboard.js`](../plugins/flashcards/src/dashboard.js) and
    [`src/practice-queue.js`](../plugins/flashcards/src/practice-queue.js) for product
    algorithms and presentation. Those algorithms are example policy, not host APIs.
-5. [`tests/`](../plugins/flashcards/tests/) and
+- [`tests/`](../plugins/flashcards/tests/) and
    [`scripts/build.mjs`](../plugins/flashcards/scripts/build.mjs): mocked host seams,
    domain regressions and packaging.
 
@@ -148,23 +148,23 @@ merely to inspect these sources.
 Read the [README](../plugins/coding-questions/README.md),
 [question contract](plugin-question-contract.md) and [problem contract](plugin-problem-contract.md).
 
-1. [`src/contract.ts`](../plugins/coding-questions/src/contract.ts): separate
+- [`src/contract.ts`](../plugins/coding-questions/src/contract.ts): separate
    teaching/practice definitions, payload schemas and model-facing execution policy.
-2. [`src/backend.ts`](../plugins/coding-questions/src/backend.ts): `gradeAnswer`
+- [`src/backend.ts`](../plugins/coding-questions/src/backend.ts): `gradeAnswer`
    and `processSubmission` registrations. Follow into
    [`src/runner.ts`](../plugins/coding-questions/src/runner.ts) for literal program
    arguments, working directories, output caps, cancellation and cleanup.
-3. [`src/main.ts`](../plugins/coding-questions/src/main.ts) and
+- [`src/main.ts`](../plugins/coding-questions/src/main.ts) and
    [`src/editor.ts`](../plugins/coding-questions/src/editor.ts): renderer registration,
    controlled editor values, readiness and editing-key integration.
    [`src/diagnostics.ts`](../plugins/coding-questions/src/diagnostics.ts) provides
    advisory syntax feedback, not a submission gate.
-4. [`src/question-view.ts`](../plugins/coding-questions/src/question-view.ts),
+- [`src/question-view.ts`](../plugins/coding-questions/src/question-view.ts),
    [`src/result-view.ts`](../plugins/coding-questions/src/result-view.ts),
    [`src/solution-view.ts`](../plugins/coding-questions/src/solution-view.ts) and
    [`src/disclosure.ts`](../plugins/coding-questions/src/disclosure.ts): saved prompts,
    output badges, teaching solutions and bounded mount cleanup.
-5. [`tests/`](../plugins/coding-questions/tests/) and
+- [`tests/`](../plugins/coding-questions/tests/) and
    [`scripts/build.mjs`](../plugins/coding-questions/scripts/build.mjs): real local
    process tests, isolated browser fixture, bundles and dependency-license collection.
 
@@ -178,21 +178,21 @@ practice conclusion; the host's native lifecycle remains authoritative.
 Read the [README](../plugins/drawing-pad/README.md),
 [view context](plugin-view-context.md) and [session-extension contract](plugin-session-extension-contract.md).
 
-1. [`src/main.ts`](../plugins/drawing-pad/src/main.ts): contextual actions and scoped
+- [`src/main.ts`](../plugins/drawing-pad/src/main.ts): contextual actions and scoped
    shortcuts, captured native surface target, settings and submission interception.
-2. [`src/reference.ts`](../plugins/drawing-pad/src/reference.ts) and
+- [`src/reference.ts`](../plugins/drawing-pad/src/reference.ts) and
    [`src/poses.ts`](../plugins/drawing-pad/src/poses.ts): respect host-selected input,
    reveal/availability and accepted-pose occurrences rather than reconstructing them.
-3. [`src/state.ts`](../plugins/drawing-pad/src/state.ts) and
+- [`src/state.ts`](../plugins/drawing-pad/src/state.ts) and
    [`src/submission.ts`](../plugins/drawing-pad/src/submission.ts): captured revisions,
    acknowledgment-aware consumption and additive native image attachment.
-4. [`src/sheet.ts`](../plugins/drawing-pad/src/sheet.ts),
+- [`src/sheet.ts`](../plugins/drawing-pad/src/sheet.ts),
    [`src/strokes.ts`](../plugins/drawing-pad/src/strokes.ts) and
    [`src/geometry.ts`](../plugins/drawing-pad/src/geometry.ts): plugin-owned drawing,
    gestures, camera and bounded export geometry. Then
    [`src/capture.ts`](../plugins/drawing-pad/src/capture.ts) and
    [`src/fonts.ts`](../plugins/drawing-pad/src/fonts.ts) for cancellation-aware capture.
-5. [`src/backend.ts`](../plugins/drawing-pad/src/backend.ts),
+- [`src/backend.ts`](../plugins/drawing-pad/src/backend.ts),
    [`src/settings.ts`](../plugins/drawing-pad/src/settings.ts),
    [`tests/`](../plugins/drawing-pad/tests/) and
    [`scripts/build.mjs`](../plugins/drawing-pad/scripts/build.mjs): preferences,
@@ -206,21 +206,19 @@ still owns submission acceptance, image processing and model image-capability ru
 Read the [README](../plugins/rich-code-blocks/README.md) for notation examples, limits,
 transparent appearance and the distinction between static drawing and simulation.
 
-1. [`src/main.ts`](../plugins/rich-code-blocks/src/main.ts) and
+- [`src/main.ts`](../plugins/rich-code-blocks/src/main.ts) and
    [`src/backend.ts`](../plugins/rich-code-blocks/src/backend.ts): conditional
    `registerCodeBlock`, additive instructions, accepted settings and reconnect reads.
-2. [`src/contract.ts`](../plugins/rich-code-blocks/src/contract.ts): family choices,
+- [`src/contract.ts`](../plugins/rich-code-blocks/src/contract.ts): family choices,
    validated settings, prompts and input/output/cache limits.
-3. [`src/render.ts`](../plugins/rich-code-blocks/src/render.ts),
+- [`src/render.ts`](../plugins/rich-code-blocks/src/render.ts),
    [`src/tex-runner.ts`](../plugins/rich-code-blocks/src/tex-runner.ts) and
    [`src/tex-worker.ts`](../plugins/rich-code-blocks/src/tex-worker.ts): lazy assets,
    serial browser Worker jobs, cancellation and volatile cache lifetimes.
-4. [`src/svg.ts`](../plugins/rich-code-blocks/src/svg.ts) and
+- [`src/svg.ts`](../plugins/rich-code-blocks/src/svg.ts) and
    [`src/appearance.ts`](../plugins/rich-code-blocks/src/appearance.ts): rebuild vetted
    static SVG, constrain references and apply theme-aware paint without trusting raw HTML.
-5. [`scripts/build.mjs`](../plugins/rich-code-blocks/scripts/build.mjs),
-   [`THIRD-PARTY.md`](../plugins/rich-code-blocks/THIRD-PARTY.md),
-   [`licenses/`](../plugins/rich-code-blocks/licenses/) and
+- [`scripts/build.mjs`](../plugins/rich-code-blocks/scripts/build.mjs),
    [`tests/`](../plugins/rich-code-blocks/tests/): local engine assets, upstream
    adaptations, licensing and real-library browser fixtures.
 
@@ -281,7 +279,7 @@ copying or enabling examples is not permission to make model requests. For APIs 
 covered by a route, use the API reference and the guide instead of inventing example
 behavior.
 
-## What the checks do—and do not—supply
+## What the checks do - and do not - supply
 
 | Project | Plugin-only checks after prerequisite setup | Extra environment / boundary |
 | --- | --- | --- |
@@ -297,8 +295,7 @@ platform assumptions. The Flashcards and Coding questions native harnesses insta
 Community-ID fixtures, which are not admitted unchanged by a Core-packaged host with
 reserved IDs; do not use them as installation instructions or portable Core smokes.
 Host-only integration tests and private host modules are not exported with these
-projects. Native packaged-host checks require an independently supplied matching host,
-not just the public declaration SDK or a built plugin.
+projects. Native packaged-host checks require an independently supplied matching host. The SDK and plugin alone cannot run these checks.
 
 Use disposable profiles, synthetic records and loopback fixtures. Plugin checks are
 not real-provider, hardware, full Electron-window, installer, cross-platform or human

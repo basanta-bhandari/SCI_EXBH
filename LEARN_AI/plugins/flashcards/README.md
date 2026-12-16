@@ -92,15 +92,15 @@ Questions/answers use the host's real Markdown rendering, including code, tables
 
 All generation prompt wording lives in **`src/generation-prompts.cjs`**:
 
-- **`cardWriting`** — the shared retrieval-task framework: target selection versus cue design; coherent atomic facts; distinct access routes; focused, precise, consistent, tractable and effortful questions; fair self-assessment; false-positive/false-negative checks; and selective, nonredundant cue sets. Examples use request throughput and database transactions. Edit this to change both generation entry points together.
-- **`inputSafety`** — quoted-source handling and grounding requirements.
-- **`outputProtocol`** — concise Markdown capabilities, LaTeX delimiters, literal dollar signs (escaped prose/currency versus code tokens), Mermaid labels, JSON/backslash/newline escaping, and the shared `submit_result` completion/repair procedure. There is no callout or emphasis guidance.
-- **`graphSourceInstructions` / `fileSourceInstructions`** — source-specific tasks, context rules, cardinality and result-shape instructions.
-- **`graphPromptFor` / `filePromptFor`** — the per-chunk user messages and JSON payload wrappers.
+- **`cardWriting`** · the shared retrieval-task framework: target selection versus cue design; coherent atomic facts; distinct access routes; focused, precise, consistent, tractable and effortful questions; fair self-assessment; false-positive/false-negative checks; and selective, nonredundant cue sets. Examples use request throughput and database transactions. Edit this to change both generation entry points together.
+- **`inputSafety`** · quoted-source handling and grounding requirements.
+- **`outputProtocol`** · concise Markdown capabilities, LaTeX delimiters, literal dollar signs (escaped prose/currency versus code tokens), Mermaid labels, JSON/backslash/newline escaping, and the shared `submit_result` completion/repair procedure. There is no callout or emphasis guidance.
+- **`graphSourceInstructions` / `fileSourceInstructions`** · source-specific tasks, context rules, cardinality and result-shape instructions.
+- **`graphPromptFor` / `filePromptFor`** · the per-chunk user messages and JSON payload wrappers.
 
 Both workers use composed instructions from that module. Like core extraction, the **chunk budget covers source material only**, estimated as characters divided by four (rounded up): graph generation sums each selected target's name plus newline plus statement, and file generation counts the Markdown being chunked. Instructions, output schemas, IDs/JSON wrappers, neighboring propositions/chains and existing active cards do not consume that source budget. Graph targets remain indivisible; a target exceeding the source budget gets its own chunk. File chunks retain the existing lossless paragraph/newline preferences and Unicode-safe splitting, including exact retry spans.
 
-The **full-request estimate is separate**: it still counts the composed instructions, actual output schema and complete user message using UTF-8 bytes divided by three (rounded up), plus the existing 256-token overhead allowance. Confirmation dialogs report this full input estimate for cost awareness, and model-context checks reserve output space against the full request, not just the source. Changes to the writing framework do not change source-chunk grouping. Result schemas, validators and chunking remain in `src/backend.cjs` and `src/file-generation.cjs`; those mechanics differ between graph targets and extracted file facts. Source-specific instructions still determine whether to use supplied targets or extract new facts, while safety and output mechanics remain separate from the writing framework.
+The **full-request estimate is separate**: it still counts the composed instructions, actual output schema and complete user message using UTF-8 bytes divided by three (rounded up), plus the existing 256-token overhead allowance. Confirmation dialogs report this full input estimate for cost awareness, and model-context checks reserve output space against the full request. Changes to the writing framework do not change source-chunk grouping. Result schemas, validators and chunking remain in `src/backend.cjs` and `src/file-generation.cjs`; those mechanics differ between graph targets and extracted file facts. Source-specific instructions still determine whether to use supplied targets or extract new facts, while safety and output mechanics remain separate from the writing framework.
 
 ## Data and lifecycle
 
@@ -157,7 +157,3 @@ are not physical Electron-window, real-provider or human UX acceptance.
 See the [example map](../../docs/plugin-examples.md),
 [authoring guide](../../docs/plugin-authoring.md) and
 [API reference](../../docs/plugin-api/README.md).
-
-## License
-
-AGPL-3.0-only, matching LearnHarness. The dependency-free FSRS subset is selectively adapted from MIT-licensed `ts-fsrs@5.2.3`; see `FSRS-LICENSE.txt`.

@@ -191,7 +191,3 @@ picker source-management capabilities or host-widget appearance. Missing catalog
 empty knowledge, microphone/provider errors and host API behavior are shown by the
 real controls, not replaced with fake fixtures. Report host defects separately
 rather than patching or hiding them in the plugin.
-
-## License
-
-AGPL-3.0-only; see [`LICENSE`](LICENSE).

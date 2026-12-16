@@ -4,10 +4,10 @@ LearnHarness can use an externally installed **Claude Code CLI** as a model prov
 
 ## Set up
 
-1. [Install and authenticate Claude Code](https://code.claude.com/docs/en/setup) outside LearnHarness, on **the machine running the LearnHarness server**, under its OS user. No always-running CLI process is needed.
-2. Make the executable discoverable in that server's `PATH` or a common user/native installation location. On Windows, a directly runnable `claude.exe` is required; `claude.cmd` alone does not qualify. LearnHarness also checks WinGet Links (`%LOCALAPPDATA%\Microsoft\WinGet\Links`, with `~\AppData\Local` as the default root), Scoop shims (`%SCOOP%\shims` or `~\scoop\shims`), and the native executable inside a global npm install (`<npm prefix>\node_modules\@anthropic-ai\claude-code\bin`), which the `claude.cmd` shim launches. Desktop launch environments may differ from terminals.
-3. Enable **Settings → Providers → External CLI → Claude Code**. This app-wide opt-in is **off by default**. Use **Check again** to refresh installation status.
-4. Select a Claude Code model: `opus`, `sonnet`, `haiku`, or `fable`. These are CLI aliases, not pinned underlying versions.
+- [Install and authenticate Claude Code](https://code.claude.com/docs/en/setup) outside LearnHarness, on **the machine running the LearnHarness server**, under its OS user. No always-running CLI process is needed.
+- Make the executable discoverable in that server's `PATH` or a common user/native installation location. On Windows, a directly runnable `claude.exe` is required; `claude.cmd` alone does not qualify. LearnHarness also checks WinGet Links (`%LOCALAPPDATA%\Microsoft\WinGet\Links`, with `~\AppData\Local` as the default root), Scoop shims (`%SCOOP%\shims` or `~\scoop\shims`), and the native executable inside a global npm install (`<npm prefix>\node_modules\@anthropic-ai\claude-code\bin`), which the `claude.cmd` shim launches. Desktop launch environments may differ from terminals.
+- Enable **Settings → Providers → External CLI → Claude Code**. This app-wide opt-in is **off by default**. Use **Check again** to refresh installation status.
+- Select a Claude Code model: `opus`, `sonnet`, `haiku`, or `fable`. These are CLI aliases, not pinned underlying versions.
 
 The minimum version is **2.1.259** ([contract](../src/core/contracts/claude-code.ts)). The check runs only `--version`, not authentication or inference. Version output such as `2.1.310 (Claude Code)` or `claude 2.1.330.1781` is accepted; the optional fourth numeric build component is ignored for display and minimum-version comparison. Settings and fresh model processes both check candidates in discovery order (PATH first, then known installation locations) and select the first executable meeting the minimum version, skipping old or unverifiable candidates. If none qualifies, model launch is refused. Passing proves neither account access, quota, billing method, nor complete protocol compatibility.
 
@@ -33,7 +33,7 @@ Official references: [memory switch](https://code.claude.com/docs/en/env-vars#va
 
 ## Questions, reuse, and cancellation
 
-The persisted LearnHarness transcript—not a CLI saved session—is authoritative. A child normally exits after its final response. It can stay alive while tools await results, including a learner question, and resume only for the same owner/session and compatible history, tools, model, prompt, effort, and environment.
+The persisted LearnHarness transcript - not a CLI saved session - is authoritative. A child normally exits after its final response. It can stay alive while tools await results, including a learner question, and resume only for the same owner/session and compatible history, tools, model, prompt, effort, and environment.
 
 A harness tool called by its bare name (without `mcp__learnharness__`) or with unparsable JSON input is left for the CLI to reject. These calls are not published as executable tools, and the CLI can continue with its own next response. This does not repair malformed input or change MCP admission. When a `send_to_user` is skipped for either reason in a response handed to the teacher, its narration guard rejects a built-in question if no valid preceding `send_to_user` in that response has delivered prose. This gives the model a chance to resend through MCP before posing the question. The signal is private to the running response, not part of the transcript. This shares the guard's two-block budget per run; it does not guarantee delivery or change non-question tool behavior.
 
@@ -55,7 +55,7 @@ Dollar costs remain **unpriced** and menus say **CLI billing**. LearnHarness doe
 | Model refused to complete the request | The provider declined the request. LearnHarness displays any refusal category and explanation supplied in the terminal stream; missing details leave the generic refusal message. |
 | MCP identity/admission error | Investigate installed-CLI compatibility; do not bypass the bridge's admission checks. |
 | Answer starts a new process | Expected after idle expiry, restart, or failed reuse validation. |
-| No context maximum/dollar estimate | Missing budget metadata or CLI-controlled billing—not zero usage. |
+| No context maximum/dollar estimate | Missing budget metadata or CLI-controlled billing - not zero usage. |
 
 ## Maintainer entry points
 

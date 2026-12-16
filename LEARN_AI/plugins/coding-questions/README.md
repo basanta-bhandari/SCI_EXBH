@@ -75,14 +75,14 @@ Editor line endings become LF; other whitespace is preserved.
 
 On a valid submission, before saving and continuing the teacher, the plugin:
 
-1. Creates a fresh `data/test-runs/<questionId>/attempt-…/` working directory.
-2. Writes the exact submitted code to **`answer.txt`** as UTF-8.
-3. Launches `tests.program` with the literal `tests.args`, **without an implicit shell**,
+- Creates a fresh `data/test-runs/<questionId>/attempt-…/` working directory.
+- Writes the exact submitted code to **`answer.txt`** as UTF-8.
+- Launches `tests.program` with the literal `tests.args`, **without an implicit shell**,
    and sends `tests.code` to its standard input. The working directory is the fresh run.
-4. Records the exit status and up to **64 KiB per stream** of stdout/stderr, draining
+- Records the exit status and up to **64 KiB per stream** of stdout/stderr, draining
    excess output. Text is decoded as UTF-8; truncated incomplete final characters are
    omitted. Enforces a **30-second** process deadline.
-5. Removes the attempt directory, including compiler output and other files written
+- Removes the attempt directory, including compiler output and other files written
    inside it. Empty question directories can remain. The host saves the accepted
    answer and grading outcome and continues the ordinary teacher.
 
@@ -327,8 +327,7 @@ The browser fixture covers editing keys, drafts, saved teaching/practice present
 badges, output/solution disclosures and cleanup. It requires local Chrome/Chromium
 (`CHROME_PATH` or a supported default path) and mocks the host, including Markdown
 mounts. It does not exercise actual host submission authority, Markdown rendering,
-practice continuation or native conclusion. Those need checkout host integration tests,
-not just this exported project.
+practice continuation or native conclusion. Those need checkout host integration tests.
 
 `npm run test:native` is a checkout-oriented teaching harness. It requires built plugin
 files, an already built matching host in `LH_STANDALONE`, local Chrome and the checkout's
@@ -373,8 +372,3 @@ and request an explicit host fix.
 See the [example map](../../docs/plugin-examples.md),
 [authoring guide](../../docs/plugin-authoring.md) and
 [API reference](../../docs/plugin-api/README.md).
-
-## License
-
-AGPL-3.0-only. Built packages include `THIRD-PARTY-LICENSES.txt` for bundled
-CodeMirror/Lezer and supporting libraries.

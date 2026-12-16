@@ -1,7 +1,6 @@
 ---
 name: learnharness
-description: Read and understand a person's local LearnHarness learning data—teaching and practice sessions, answers, confidence, learner thinking, propositions, and reasoning chains. Use when a request benefits from their learning history or asks to explore, connect, or analyze that history.
-license: AGPL-3.0-only
+description: Read and understand a person's local LearnHarness learning data - teaching and practice sessions, answers, confidence, learner thinking, propositions, and reasoning chains. Use when a request benefits from their learning history or asks to explore, connect, or analyze that history.
 compatibility: Python 3.10+ and access to the user's local LearnHarness data folder. Standard library only; no network, running app, or repository checkout required.
 ---
 
@@ -19,7 +18,7 @@ between them. Teaching builds understanding one reasoning step at a time, checki
 and repairing gaps along the way. The aim is for the goal to feel obviously true,
 not merely familiar. Separate practice sessions exercise retrieval and application.
 
-The learner can think out loud—by typing or dictation—while reading and answering.
+The learner can think out loud - by typing or dictation - while reading and answering.
 The record therefore contains more than right and wrong answers: explanations of
 reasoning, uncertainty, reactions, questions, confidence, and attempts that changed
 as the lesson progressed. These are often the most informative parts of the data.
@@ -34,7 +33,7 @@ where available, exact messages.
 - **Sessions** record what the teacher said and what the learner actually answered,
   tried, or thought. Use these when reasoning about the person's understanding.
 - **The graph** is an intended map of domain knowledge encountered in teaching or
-  imported notes—not a stored mastery assessment. A proposition being present does
+  imported notes - not a stored mastery assessment. A proposition being present does
   not establish that the learner understood, accepted, or retained it. Absence does
   not establish ignorance: extraction can be disabled, incomplete, or not yet run.
 

@@ -251,8 +251,8 @@ export type PluginTaskOutcome = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [id](#plugintaskoutcome-id) — 2 signatures/variants
-- [status](#plugintaskoutcome-status) — 2 signatures/variants
+- [id](#plugintaskoutcome-id) · 2 signatures/variants
+- [status](#plugintaskoutcome-status) · 2 signatures/variants
 - [result](#plugintaskoutcome-result)
 - [error](#plugintaskoutcome-error)
 

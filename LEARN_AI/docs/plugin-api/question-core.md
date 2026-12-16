@@ -4,19 +4,19 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [ClientQuestion](#clientquestion) — supporting declaration
-- [QuestionKind](#questionkind) — supporting declaration
-- [QuestionMode](#questionmode) — supporting declaration
-- [QUIZ_QUESTION_TYPES](#quiz_question_types) — supporting declaration
-- [QuizOption](#quizoption) — supporting declaration
-- [QuizQuestionType](#quizquestiontype) — supporting declaration
-- [SelectMode](#selectmode) — supporting declaration
+- [ClientQuestion](#clientquestion) · supporting declaration
+- [QuestionKind](#questionkind) · supporting declaration
+- [QuestionMode](#questionmode) · supporting declaration
+- [QUIZ_QUESTION_TYPES](#quiz_question_types) · supporting declaration
+- [QuizOption](#quizoption) · supporting declaration
+- [QuizQuestionType](#quizquestiontype) · supporting declaration
+- [SelectMode](#selectmode) · supporting declaration
 
 ## ClientQuestion
 
 Supporting declaration used by a public type. This is not an additional runtime API or SDK helper.
 
-Client-facing question payload — deliberately omits the answer.
+Client-facing question payload · deliberately omits the answer.
 
 ```ts
 export interface ClientQuestion {

@@ -33,13 +33,13 @@
 - [PluginSelectOption](#pluginselectoption)
 - [PluginSelectProps](#pluginselectprops)
 - [PluginSettingsRow](#pluginsettingsrow)
-- [PluginSettingsRowBase](#pluginsettingsrowbase) — supporting declaration
+- [PluginSettingsRowBase](#pluginsettingsrowbase) · supporting declaration
 - [PluginSettingsSchema](#pluginsettingsschema)
 - [PluginSliderProps](#pluginsliderprops)
 - [PluginStandardComposerProps](#pluginstandardcomposerprops)
 - [PluginSurfaceProps](#pluginsurfaceprops)
 - [PluginSurfaceTarget](#pluginsurfacetarget)
-- [pluginSurfaceTargetBrand](#pluginsurfacetargetbrand) — supporting declaration
+- [pluginSurfaceTargetBrand](#pluginsurfacetargetbrand) · supporting declaration
 - [PluginTextareaProps](#plugintextareaprops)
 - [PluginTextFieldProps](#plugintextfieldprops)
 - [PluginThinkingPickerProps](#pluginthinkingpickerprops)
@@ -1319,7 +1319,7 @@ export type PluginSettingsRow = (PluginSettingsRowBase<boolean> & {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [type](#pluginsettingsrow-type) — 4 signatures/variants
+- [type](#pluginsettingsrow-type) · 4 signatures/variants
 - [options](#pluginsettingsrow-options)
 - [min](#pluginsettingsrow-min)
 - [max](#pluginsettingsrow-max)
@@ -1950,7 +1950,7 @@ export interface PluginUi {
 - [mountWorkerResult](#pluginui-mountworkerresult)
 - [openMenu](#pluginui-openmenu)
 - [openDialog](#pluginui-opendialog)
-- [openSurface](#pluginui-opensurface) — 2 signatures/variants
+- [openSurface](#pluginui-opensurface) · 2 signatures/variants
 
 ### PluginUi mountModelPicker
 

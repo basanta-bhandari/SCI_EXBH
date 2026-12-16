@@ -4,10 +4,10 @@
 
 [API index](README.md) · [Submission interception](../plugin-session-extension-contract.md)
 
-- [Immutable](#immutable) — supporting declaration
-- [ImmutableJson](#immutablejson) — supporting declaration
-- [ImmutableJsonArray](#immutablejsonarray) — supporting declaration
-- [ImmutableJsonObject](#immutablejsonobject) — supporting declaration
+- [Immutable](#immutable) · supporting declaration
+- [ImmutableJson](#immutablejson) · supporting declaration
+- [ImmutableJsonArray](#immutablejsonarray) · supporting declaration
+- [ImmutableJsonObject](#immutablejsonobject) · supporting declaration
 - [PluginBuiltinSubmissionAnswer](#pluginbuiltinsubmissionanswer)
 - [PluginProblemSubmissionImages](#pluginproblemsubmissionimages)
 - [PluginSubmission](#pluginsubmission)
@@ -18,7 +18,7 @@
 - [PluginSubmissionInterceptor](#pluginsubmissioninterceptor)
 - [PluginSubmissionOccurrence](#pluginsubmissionoccurrence)
 - [PluginSubmissionTarget](#pluginsubmissiontarget)
-- [SubmissionTargetBase](#submissiontargetbase) — supporting declaration
+- [SubmissionTargetBase](#submissiontargetbase) · supporting declaration
 
 ## Immutable
 
@@ -195,11 +195,11 @@ export type PluginSubmission = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [type](#pluginsubmission-type) — 5 signatures/variants
-- [content](#pluginsubmission-content) — 2 signatures/variants
-- [answer](#pluginsubmission-answer) — 2 signatures/variants
-- [thinking](#pluginsubmission-thinking) — 3 signatures/variants
-- [readingThinking](#pluginsubmission-readingthinking) — 2 signatures/variants
+- [type](#pluginsubmission-type) · 5 signatures/variants
+- [content](#pluginsubmission-content) · 2 signatures/variants
+- [answer](#pluginsubmission-answer) · 2 signatures/variants
+- [thinking](#pluginsubmission-thinking) · 3 signatures/variants
+- [readingThinking](#pluginsubmission-readingthinking) · 2 signatures/variants
 - [submission](#pluginsubmission-submission)
 - [submissionImages](#pluginsubmission-submissionimages)
 - [answerImages](#pluginsubmission-answerimages)
@@ -528,12 +528,12 @@ export type PluginSubmissionTarget = SubmissionTargetBase & ({
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [type](#pluginsubmissiontarget-type) — 5 signatures/variants
-- [channels](#pluginsubmissiontarget-channels) — 5 signatures/variants
-- [problem](#pluginsubmissiontarget-problem) — 2 signatures/variants
+- [type](#pluginsubmissiontarget-type) · 5 signatures/variants
+- [channels](#pluginsubmissiontarget-channels) · 5 signatures/variants
+- [problem](#pluginsubmissiontarget-problem) · 2 signatures/variants
 - [problem.occurrence](#pluginsubmissiontarget-problemoccurrence)
 - [problem.statement](#pluginsubmissiontarget-problemstatement)
-- [question](#pluginsubmissiontarget-question) — 2 signatures/variants
+- [question](#pluginsubmissiontarget-question) · 2 signatures/variants
 
 ### PluginSubmissionTarget type
 

@@ -1,4 +1,4 @@
-# Plugin host architecture — API v1
+# Plugin host architecture · API v1
 
 This is the host-maintainer map. Start with the [authoring guide](plugin-authoring.md)
 for plugin code and use feature contracts for normative public behavior. It describes

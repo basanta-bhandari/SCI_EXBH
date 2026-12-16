@@ -32,7 +32,7 @@ redoes a composer edit. Rebinding Why frees **Mod+Y** for composer redo.
 **Settings → Keyboard** displays the registry and offers Rebind, per-action
 Reset, and Reset all controls. Overrides are stored on this device in
 localStorage (`lh:keymap`), not in the learning-data settings file. Contextual
-question keys are shown as **Fixed — part of this screen**, not rebindable.
+question keys are shown as **Fixed, part of this screen**, not rebindable.
 Tab and Esc also have dedicated handling outside ordinary registry dispatch.
 
 ## Keyboard layouts

@@ -4,8 +4,8 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [LhViewMessage](#lhviewmessage) — supporting declaration
-- [LhViewPart](#lhviewpart) — supporting declaration
+- [LhViewMessage](#lhviewmessage) · supporting declaration
+- [LhViewPart](#lhviewpart) · supporting declaration
 
 ## LhViewMessage
 

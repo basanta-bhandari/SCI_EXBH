@@ -643,7 +643,7 @@ export type PluginProblemSubmissionState = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [status](#pluginproblemsubmissionstate-status) — 2 signatures/variants
+- [status](#pluginproblemsubmissionstate-status) · 2 signatures/variants
 - [value](#pluginproblemsubmissionstate-value)
 
 ### PluginProblemSubmissionState status

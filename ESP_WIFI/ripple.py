@@ -1,0 +1,90 @@
+"""Ripple signal analysis, shared by both USB firmware formats."""
+import math
+import statistics
+from collections import deque
+
+
+class Monitor:
+    def __init__(self, slow=False):
+        self.slow = slow
+        self.minimum = 8 if slow else 24
+        self.rows = deque(maxlen=1500)
+        self.radio = deque(maxlen=30)
+        self.recent = deque()
+        self.mode = ''
+        self.status = 'Waiting for USB'
+        self.csi = deque()
+        self.limit = None
+        self.cal = []
+        self.hold = 0
+        self.duration = 8
+
+    def calibrate(self, duration=8):
+        self.duration = duration
+        self.limit = None
+        self.cal.clear()
+        self.hold = 0
+        self.rows.clear()
+        self.recent.clear()
+
+    def feed(self, line, now):
+        if line == 'SEARCH':
+            self.__init__()
+            self.status = 'Finding signal'
+            return
+        if line.startswith('A,'):
+            try:
+                fields = [int(x) for x in line.split(',')[1:]]
+            except ValueError:
+                return
+            if (len(fields) != 55 or not 1 <= fields[2] <= 14
+                    or not 1000 <= fields[1] < 3000
+                    or sum(fields[23:39]) != fields[5] + fields[6]):
+                return
+            self.radio.append((now, fields))
+            return
+        kind, *data = line.split(',')
+        if (kind,len(data)) not in [('R',2),('C',50)]: return
+        rssi,ch,*amps = map(int,data)
+        if not (-110<=rssi<=0 and 1<=ch<=14): return
+        if amps:
+            if min(amps)<0 or max(amps)>255 or not sum(amps): return
+            # Normalize each frame to reduce receiver gain changes.
+            scale = 48/sum(amps)
+            amps = [round(a*scale,3) for a in amps]
+            self.csi.append(now)
+        while self.csi and self.csi[0]<now-3: self.csi.popleft()
+        if self.mode=='CSI' and self.csi and now-self.csi[-1]<1.5:
+            if not amps: return
+        elif amps and len(self.csi)<12: return
+        mode = 'CSI' if amps else 'RSSI'
+        if mode!=self.mode or (self.rows and now-self.rows[-1][0]>2):
+            self.calibrate()
+        self.mode=mode
+        self.channel=ch
+        self.status='Live'
+        self.recent.append((now,amps or [rssi]))
+        while self.recent[0][0]<now-(4 if self.slow else 0.8): self.recent.popleft()
+        # RMS temporal variation across subcarriers, or RSSI standard deviation.
+        spread = math.sqrt(statistics.mean(statistics.pvariance(x)
+                           for x in zip(*(v for _,v in self.recent))))
+        score = round(spread*(100 if amps else 1),3)
+        if self.limit is None and len(self.recent)>=4:
+            self.cal.append((now,score))
+            if now-self.cal[0][0]>=self.duration and len(self.cal)>=self.minimum:
+                vals=[x for _,x in self.cal]
+                med=statistics.median(vals)
+                mad=statistics.median(abs(x-med) for x in vals)
+                self.limit=round(med+max(5*mad,med*.35,1.5 if amps else .9),2)
+        if self.limit and score>self.limit: self.hold=now+1.2
+        self.rows.append((now,rssi,score,amps,score>self.limit if self.limit else None))
+
+    def snapshot(self,now):
+        rows=[r for r in self.rows if now-r[0]<30]
+        live=bool(rows and now-rows[-1][0]<2 and self.status=='Live')
+        return dict(booth=self.slow,now=now,rows=rows,mode=self.mode,
+                    radio=[a for t,a in self.radio if now-t<30] if self.radio and now-self.radio[-1][0]<3 and self.status!='Waiting for USB' else [],channel=getattr(self,'channel',None),
+                    rate=round(sum(r[0]>=now-6 for r in rows)/6,1) if self.slow else sum(r[0]>=now-1 for r in rows),limit=self.limit,
+                    progress=min(99,int(100*min((now-self.cal[0][0])/self.duration,len(self.cal)/self.minimum))) if self.cal else 0,
+                    live=live,status=('No samples' if self.status=='Live' else self.status) if not live else
+                    'Calibrating' if not self.limit else 'Activity' if now<self.hold else 'Quiet')

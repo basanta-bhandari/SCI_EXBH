@@ -4,12 +4,12 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [CatalogDefaults](#catalogdefaults) — supporting declaration
-- [CatalogProvider](#catalogprovider) — supporting declaration
-- [ModelCatalogEntry](#modelcatalogentry) — supporting declaration
+- [CatalogDefaults](#catalogdefaults) · supporting declaration
+- [CatalogProvider](#catalogprovider) · supporting declaration
+- [ModelCatalogEntry](#modelcatalogentry) · supporting declaration
 - [ModelCatalogResponse](#modelcatalogresponse)
-- [RolePins](#rolepins) — supporting declaration
-- [SlotPins](#slotpins) — supporting declaration
+- [RolePins](#rolepins) · supporting declaration
+- [SlotPins](#slotpins) · supporting declaration
 
 ## CatalogDefaults
 

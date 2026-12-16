@@ -132,8 +132,8 @@ export type PluginActionContext = ({
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [placement](#pluginactioncontext-placement) — 4 signatures/variants
-- [surface](#pluginactioncontext-surface) — 2 signatures/variants
+- [placement](#pluginactioncontext-placement) · 4 signatures/variants
+- [surface](#pluginactioncontext-surface) · 2 signatures/variants
 
 ### PluginActionContext placement
 
@@ -185,9 +185,9 @@ export type PluginActionPlacement = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [id](#pluginactionplacement-id) — 2 signatures/variants
-- [actionId](#pluginactionplacement-actionid) — 2 signatures/variants
-- [location](#pluginactionplacement-location) — 2 signatures/variants
+- [id](#pluginactionplacement-id) · 2 signatures/variants
+- [actionId](#pluginactionplacement-actionid) · 2 signatures/variants
+- [location](#pluginactionplacement-location) · 2 signatures/variants
 - [sessions](#pluginactionplacement-sessions)
 - [views](#pluginactionplacement-views)
 
@@ -714,7 +714,7 @@ export interface PluginFrontendContext {
 - [refreshActions](#pluginfrontendcontext-refreshactions)
 - [registerSubmissionInterceptor](#pluginfrontendcontext-registersubmissioninterceptor)
 - [refreshSubmissions](#pluginfrontendcontext-refreshsubmissions)
-- [registerSettings](#pluginfrontendcontext-registersettings) — 3 signatures/variants
+- [registerSettings](#pluginfrontendcontext-registersettings) · 3 signatures/variants
 - [ui](#pluginfrontendcontext-ui)
 - [registerCodeBlock](#pluginfrontendcontext-registercodeblock)
 - [registerToolRenderer](#pluginfrontendcontext-registertoolrenderer)
@@ -1749,7 +1749,7 @@ export type PluginPageActionContext = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [surface](#pluginpageactioncontext-surface) — 3 signatures/variants
+- [surface](#pluginpageactioncontext-surface) · 3 signatures/variants
 - [sessionId](#pluginpageactioncontext-sessionid)
 - [kind](#pluginpageactioncontext-kind)
 - [surfaceTarget](#pluginpageactioncontext-surfacetarget)

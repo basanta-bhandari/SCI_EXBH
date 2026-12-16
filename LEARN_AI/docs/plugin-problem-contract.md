@@ -1,4 +1,4 @@
-# Plugin-defined practice problems — host API v1
+# Plugin-defined practice problems · host API v1
 
 Custom **practice problem types** share the native practice lifecycle, not teaching
 questions, a second lifecycle, a separate conclusion tool or a new assessment system.

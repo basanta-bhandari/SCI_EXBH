@@ -284,16 +284,9 @@ behavior require separate host checks.
   and Worker lifetime.
 - [`src/svg.ts`](src/svg.ts) and [`src/appearance.ts`](src/appearance.ts): static
   SVG admission, local reference handling and theme-aware paint/sizing.
-- [`scripts/build.mjs`](scripts/build.mjs), [`licenses/`](licenses/) and
+- [`scripts/build.mjs`](scripts/build.mjs) and
   [`tests/`](tests/): local assets, upstream adaptations, notices and fixtures.
 
 See the [example map](../../docs/plugin-examples.md),
 [authoring guide](../../docs/plugin-authoring.md) and
 [API reference](../../docs/plugin-api/README.md).
-
-## License
-
-AGPL-3.0-only. See [`LICENSE`](LICENSE), [`THIRD-PARTY.md`](THIRD-PARTY.md) and
-[`licenses/`](licenses/) for pinned libraries, static-browser adaptations and upstream
-licenses/notices. The build preserves complete GPLv3 and Apache-2.0 texts and the
-relevant PyDvi/ColorBrewer notices alongside the other upstream licenses.

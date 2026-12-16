@@ -1,7 +1,9 @@
-# Why use Tutor instead of a chatbot?
+# A lesson at the booth
 
-Tutor starts by checking what you already understand. It uses your answers and reasoning to map the ideas you need to reach your goal. You can see that plan as you learn.
+Ask why a phone can lose signal when it moves a few centimetres. Before explaining, Tutor might ask what frequency measures. A student who knows the unit can go straight to wavelength. A student who confuses frequency and speed needs an example first.
 
-Each lesson builds one reasoning step at a time. You make a prediction, read an explanation, and check your understanding. Tutor uses your responses to address confusion before moving on. In practice sessions, you solve varied problems that draw on what you learned.
+Open the plan and follow the arrows. Predict what happens when two equal waves arrive half a cycle apart. Choose a confidence level and explain the choice.
 
-The knowledge graph keeps the ideas and their connections across sessions. Future lessons can refer to it, and practice can draw problems from it.
+After submitting, compare the prediction with the explanation. In Practice, calculate the wavelength of a 2.4 GHz signal. Use the topic map to find related ideas for another lesson.
+
+[See the screens](../../../guide.pdf)

@@ -1,24 +1,18 @@
-# SCI_EXBH
+# Can a person change a Wi-Fi signal?
 
-Two ICT science-exhibition projects. Each folder runs on its own.
+[Print the exhibition guide](guide.pdf) · [Open the illustrated version](guide.html) · [Browse the screenshots](LEARN_AI/docs/assets/guide)
 
-| Module | What it is | Run |
+Keep the phone and ESP32 still. Ask a volunteer to walk between them. Compare the signal before and during the walk. Then use Tutor to work out why a reflected wave can change what the receiver measures.
+
+| Exhibit | Start from this directory | Open |
 | --- | --- | --- |
-| [`ESP_WIFI/`](ESP_WIFI/) | ESP32 "Free Public WiFi" captive portal that shows visitors what an open network learns about their device, plus a live booth dashboard. | `ESP_WIFI/scripts/run-dashboard.sh` → <http://127.0.0.1:8090> |
-| [`LEARN_AI/`](LEARN_AI/) | **Tutor**, an AI tutor that checks what you know, plans a path to your goal, teaches step by step and keeps a knowledge graph. | `LEARN_AI/start.sh` → <http://localhost:3000> |
+| [Wi-Fi awareness and sensing](ESP_WIFI/README.md) | `ESP_WIFI/scripts/run-dashboard.sh` | [Dashboard](http://127.0.0.1:8090/) |
+| [Tutor](LEARN_AI/README.md) | `LEARN_AI/start.sh` | [Tutor](http://localhost:3000/) |
 
-```sh
-git clone https://github.com/basanta-bhandari/SCI_EXBH.git
-cd SCI_EXBH
-```
+## Before judging
 
-Then follow the README in each folder.
+Use a USB data cable and a team phone. Opening the demo portal automatically sends device details to the dashboard. Explain this before anyone joins. Keep the Tutor laptop on its regular internet connection.
 
-## Requirements
+If the board is unavailable, run `ESP_WIFI/scripts/run-dashboard.sh --demo`. Open **Sensing** for a labelled simulation. The [PDF](guide.pdf) works offline if the AI provider is unavailable.
 
-- **ESP_WIFI**: Python 3 + `pyserial`, an ESP32 (CH340) on USB. Flashing needs `esptool` or PlatformIO.
-- **LEARN_AI**: Node.js 22+, internet on first run (install + build), and an AI provider API key.
-
-## License
-
-`LEARN_AI/` is a modified fork of [LearnHarness](https://github.com/amosblomqvist/learnharness) by Amos Blomqvist, licensed **AGPL-3.0** (see `LEARN_AI/LICENSE`). This repository is its source.
+[Booth setup](ESP_WIFI/BOOTH-SETUP.md) · [Further experiments](ESP_WIFI/EXPERIMENTS.md) · [Tutor reference](LEARN_AI/docs/README.md)

@@ -82,7 +82,7 @@ export type PluginQuestionAnnotationRead = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [status](#pluginquestionannotationread-status) — 4 signatures/variants
+- [status](#pluginquestionannotationread-status) · 4 signatures/variants
 - [attempt](#pluginquestionannotationread-attempt)
 - [snapshot](#pluginquestionannotationread-snapshot)
 - [identity](#pluginquestionannotationread-identity)
@@ -309,7 +309,7 @@ export type PluginQuestionAnswerState = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [status](#pluginquestionanswerstate-status) — 2 signatures/variants
+- [status](#pluginquestionanswerstate-status) · 2 signatures/variants
 - [value](#pluginquestionanswerstate-value)
 
 ### PluginQuestionAnswerState status
@@ -689,8 +689,8 @@ export type PluginQuestionInput<Q = JsonValue> = {
 
 - [question](#pluginquestioninput-question)
 - [payload](#pluginquestioninput-payload)
-- [type](#pluginquestioninput-type) — 2 signatures/variants
-- [nodeId](#pluginquestioninput-nodeid) — 2 signatures/variants
+- [type](#pluginquestioninput-type) · 2 signatures/variants
+- [nodeId](#pluginquestioninput-nodeid) · 2 signatures/variants
 
 ### PluginQuestionInput question
 
@@ -1233,7 +1233,7 @@ export type PluginQuestionValidationResult<T> = {
 
 **Member index** (including nested object members; inherited members are defined in the linked base types):
 
-- [ok](#pluginquestionvalidationresult-ok) — 2 signatures/variants
+- [ok](#pluginquestionvalidationresult-ok) · 2 signatures/variants
 - [value](#pluginquestionvalidationresult-value)
 - [problems](#pluginquestionvalidationresult-problems)
 

@@ -4,15 +4,15 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [LhMarkerMessage](#lhmarkermessage) — supporting declaration
-- [LhMessage](#lhmessage) — supporting declaration
+- [LhMarkerMessage](#lhmarkermessage) · supporting declaration
+- [LhMessage](#lhmessage) · supporting declaration
 
 ## LhMarkerMessage
 
 Supporting declaration used by a public type. This is not an additional runtime API or SDK helper.
 
 The app's custom message (declaration-merged into pi-agent-core's
-CustomAgentMessages below). Shaped like pi's own CustomMessage —
+CustomAgentMessages below). Shaped like pi's own CustomMessage ·
 `content` is the MODEL-facing text (single-sourced in core/contracts,
 never fake human speech), `details` is the UI payload (never
 model-visible), `display` marks messages the UI renders (our projection
@@ -42,7 +42,7 @@ export interface LhMarkerMessage {
 
 ### LhMarkerMessage id
 
-Record identity (pi messages carry no id — see the file header).
+Record identity (pi messages carry no id · see the file header).
 
 ```ts
 id: string;
@@ -62,7 +62,7 @@ customType: "graph-context" | "probe-handoff" | "subagent-steer" | "subagent-abo
 
 ### LhMarkerMessage content
 
-The model-facing text ("" for plan blocks — UI-only).
+The model-facing text ("" for plan blocks · UI-only).
 
 ```ts
 content: string;

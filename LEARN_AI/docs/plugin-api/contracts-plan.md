@@ -4,9 +4,9 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [PlanEdge](#planedge) — supporting declaration
-- [PlanNode](#plannode) — supporting declaration
-- [PlanTree](#plantree) — supporting declaration
+- [PlanEdge](#planedge) · supporting declaration
+- [PlanNode](#plannode) · supporting declaration
+- [PlanTree](#plantree) · supporting declaration
 
 ## PlanEdge
 
@@ -44,10 +44,10 @@ to: string;
 
 Supporting declaration used by a public type. This is not an additional runtime API or SDK helper.
 
-Plan-tree contracts — the session-scoped dependency tree
+Plan-tree contracts · the session-scoped dependency tree
 
 Part of the domain-split contracts (src/core/contracts/): each domain file
-is owned outright by its stream — cross-domain schema changes go through
+is owned outright by its stream · cross-domain schema changes go through
 master. Pure types + protocol docs + tiny pure helpers; type-only imports
 of "ai" (safe everywhere: server, client, tests). See docs/archive/vision.md.
 
@@ -123,7 +123,7 @@ edges: PlanEdge[];
 
 ### PlanTree version
 
-Increments on every mutation — lets the UI animate/react to changes.
+Increments on every mutation · lets the UI animate/react to changes.
 
 ```ts
 version: number;

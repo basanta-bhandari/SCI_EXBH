@@ -4,7 +4,7 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [JobUsage](#jobusage) — supporting declaration
+- [JobUsage](#jobusage) · supporting declaration
 
 ## JobUsage
 

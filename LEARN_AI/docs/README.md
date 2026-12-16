@@ -1,25 +1,27 @@
-# Documentation
+# Tutor reference
+
+[Illustrated exhibition guide](../../guide.pdf) · [Screenshot gallery](assets/guide)
 
 ## User guides
 
-- [Getting started](getting-started.md) — connections, models, sessions, dictation, files, and notes imports.
-- [Keyboard shortcuts](keyboard.md) — defaults, rebinding, and navigation.
-- [Claude Code](claude-code.md) — use an installed CLI and troubleshoot its connection.
-- [Custom and local models](custom-providers.md) — configure an OpenAI-compatible endpoint.
-- [Context, caching, and costs](compaction-accounting.md) — understand the session meters and advanced cache preferences.
-- [Learning-data skill](../skills/learnharness/SKILL.md) — a read-only guide and standalone readers for local learning records.
+- [Getting started](getting-started.md) · connections, models, sessions, dictation, files, and notes imports.
+- [Keyboard shortcuts](keyboard.md) · defaults, rebinding, and navigation.
+- [Claude Code](claude-code.md) · use an installed CLI and troubleshoot its connection.
+- [Custom and local models](custom-providers.md) · configure an OpenAI-compatible endpoint.
+- [Context, caching, and costs](compaction-accounting.md) · understand the session meters and advanced cache preferences.
+- [Learning-data skill](../skills/learnharness/SKILL.md) · a read-only guide and standalone readers for local learning records.
 
 ## Development and maintenance
 
-- [Development](development.md) — setup, configuration, safe local work, debugging, and checks.
-- [Architecture](architecture.md) — runtime flows, storage, and integration boundaries.
-- [Prompt composition](../src/agent/prompts/README.md) — source fragments and user overrides.
-- [Tool-content recovery](tool-content-recovery.md) — display-only recovery of model-authored escaping defects.
-- [Desktop builds and releases](desktop-release.md) — packaging, release gates, and updates.
+- [Development](development.md) · setup, configuration, safe local work, debugging, and checks.
+- [Architecture](architecture.md) · runtime flows, storage, and integration boundaries.
+- [Prompt composition](../src/agent/prompts/README.md) · source fragments and user overrides.
+- [Tool-content recovery](tool-content-recovery.md) · display-only recovery of model-authored escaping defects.
+- [Desktop builds and releases](desktop-release.md) · packaging, release gates, and updates.
 
 ## Teaching method
 
-[The theory of learning and teaching](teaching-methodology.md) is the owner's theory underlying the teaching method. It is not a runtime specification or evidence of measured learning outcomes.
+[How Tutor plans a lesson](teaching-methodology.md) explains how questions guide the choice of examples and practice problems.
 
 ## History
 

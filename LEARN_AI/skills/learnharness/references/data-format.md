@@ -183,7 +183,7 @@ image/snapshot data from analysis output rather than copying encoded bytes.
 ### Propositions (`nodes.jsonl`)
 
 Each line contains `id`, `name`, `statement`, `aliases`, `createdAt`, and
-`provenance`—an array of `{chatId, messageId}` points.
+`provenance` - an array of `{chatId, messageId}` points.
 
 - A short `name` is a display label, **not** a unique identity or full claim.
 - The **first line for an ID** defines its name, statement, and creation date.
@@ -207,7 +207,7 @@ silently substituted or repaired.
 
 ### Sources, birth sessions, and provenance
 
-A node's **birth source** is `provenance[0].chatId` after merging—the first surviving
+A node's **birth source** is `provenance[0].chatId` after merging - the first surviving
 point, not the earliest timestamp and not every session that mentioned it.
 Graph session listings and `propositions --session` use this rule. A node with no
 provenance remains readable/searchable but belongs to no birth session.

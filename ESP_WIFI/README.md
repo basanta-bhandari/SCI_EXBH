@@ -1,72 +1,42 @@
-# ESP_WIFI · Open Wi-Fi Awareness
+# Wi-Fi awareness and sensing
 
-An ESP32 exhibit about what an open Wi-Fi access point and a web page can learn
-about your device the moment you connect. The ESP32 hosts a fake "Free Public
-WiFi" network with a captive portal that reads browser-visible info and shows
-it back with a warning. A small Python dashboard on the booth laptop shows live
-signal + a motion verdict + every visit's full fingerprint.
+One laptop dashboard reads an ESP32 over USB. Use the two tabs at the top to change experiments. The dashboard runs on the laptop, so the phone and laptop open different addresses.
 
-| Interface | Where |
-| --- | --- |
-| Visitor portal | join `Free_Public_WiFi`, open <http://192.168.4.1/> |
-| Booth dashboard | on the laptop with the ESP32 plugged in, open <http://127.0.0.1:8090/> |
+## Run the dashboard on a fresh clone
 
-## Quickstart
+From this folder, use Python 3.9 or later and a USB data cable. On Linux run
 
 ```sh
-git clone https://github.com/basanta-bhandari/SCI_EXBH.git
-cd SCI_EXBH/ESP_WIFI
-
-scripts/flash-setup.sh      # one-time setup   (Linux)
-scripts/run-dashboard.sh    # start the dashboard
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+scripts/run-dashboard.sh
 ```
 
-Windows: use `scripts\run-dashboard.ps1` (or run `py dashboard.py --open-browser`
-by hand — see [BOOTH-SETUP.md](BOOTH-SETUP.md)).
+On Windows run `py -m pip install -r requirements.txt` and `py dashboard.py --open-browser`. If several adapters are present, give the port explicitly, for example `py dashboard.py COM5 --open-browser`.
 
-## What each file does
+The launcher opens [the laptop dashboard](http://127.0.0.1:8090/) on the first board message. To rehearse without a board, add `--demo`. This plays synthetic signal and radio readings. Stop it with Ctrl+C and restart without the flag before the live test.
 
-| File | What it does |
+## Wi-Fi awareness
+
+Use a team phone. Explain that the portal automatically reports browser and device details to the laptop. Anyone looking at the dashboard may see them. Get agreement before using a visitor's device.
+
+On the phone, join **Free_Public_WiFi**. If the portal does not open, stay connected and visit <http://192.168.4.1/>. This network has no internet. The dashboard keeps up to 25 reports in memory. Stop the dashboard to clear them. Only board diagnostics are saved to disk.
+
+## Sensing
+
+Connect one stationary phone. Open [Sensing](http://127.0.0.1:8090/#sensing) and wait for calibration. Try the walk test, then inspect **Signal details**. A drop from −50 to −65 dBm means a weaker signal. Reflections and nearby radio traffic can change it even when nobody walks.
+
+| Board program | Available measurements |
 | --- | --- |
-| `scripts/flash-setup.sh` | one-time host setup: PlatformIO udev rules, Python venv, `pyserial`, optional flash of the prebuilt firmware, optional dashboard-on-login. Each step is prompted and idempotent. |
-| `scripts/run-dashboard.sh` | start the booth dashboard, open browser on first ESP32 message (Linux). |
-| `scripts/run-dashboard.ps1` | same, Windows PowerShell. |
-| `dashboard.py` | reads serial telemetry from the ESP32, serves the dashboard at `127.0.0.1:8090`. Flags: `--open-browser`, `--install-autostart`, `--remove-autostart`. |
-| `dashboard.html` | the dashboard UI. Loaded by `dashboard.py` at startup. |
-| `src/main.cpp` | ESP32 firmware: open SoftAP + captive portal + USB telemetry. |
-| `platformio.ini` | PlatformIO build config (pinned to `espressif32@6.9.0`). |
-| `firmware/sci_exbh.bin` | prebuilt app image (flash to offset `0x10000`). No PlatformIO needed to flash — esptool is enough. |
-| `firmware/rescue-full.bin` | *Local only, not in the repo* (a full-flash dump contains Bluetooth pairing keys). 4 MB backup of the board's original firmware. Restore with `esptool --port /dev/ttyUSB0 write-flash 0 firmware/rescue-full.bin`. |
-| `requirements.txt` | `pyserial==3.5`. |
-| `BOOTH-SETUP.md` | step-by-step for the exhibition laptop (Arch + Win 11), including autostart and troubleshooting. |
+| Exhibition firmware in this folder | Portal and basic motion tests using the first connected device. Signal strength arrives about every 1.2 seconds. Allow about 15 seconds for a quiet baseline. |
+| Ripple firmware | Faster signal measurements, guided barrier tests, radio history and Bluetooth counts when supplied. Seat comparisons need 48 channel readings per sample (CSI). The exhibition portal is unavailable in this mode. |
 
-## Rebuilding the firmware
+Changing tabs leaves the board program alone. The dashboard detects the serial format. Run only one USB reader. Keep the exhibition firmware for both the portal and basic sensing. The direct Ripple page can provide the Wi-Fi traffic needed for CSI when using Ripple firmware. Returning to the awareness tab closes the sensing view and clears browser-only trials.
 
-```sh
-pio run                       # compile only
-pio run -t upload             # compile + flash to a connected board
-```
+## Maintenance
 
-Stop the dashboard first (it holds the serial port). Use a known-good USB
-*data* cable — the marginal ones cause mid-flash aborts.
+`dashboard.py` serves both tabs and reads serial at 115200 baud. `ripple.py` calculates the baseline and variation. `dashboard.html` and `ripple.html` contain the views. Keep all four files together. Run `python3 -m unittest` here to check the signal calculations.
 
-## What the exhibit shows
+The included `firmware/sci_exbh.bin` is the exhibition application. The Linux setup script `scripts/flash-setup.sh` offers a flash option. To rebuild the exhibition firmware from `src/main.cpp`, use `pio run`. Stop the dashboard before uploading. No firmware update is needed for the new tab.
 
-- The portal page reads browser-exposed info (OS, browser, GPU, screen, RAM
-  hint, fonts, canvas + audio fingerprints, WebRTC local IP, API capabilities,
-  network type…) with zero permission and shows it back with a warning.
-- Each connected device appears on the dashboard with a live RSSI chart and a
-  **MOVING / slight motion / still** verdict derived from signal jitter.
-- No passwords, no file uploads, no credential prompts. Only the visitor's own
-  data, shown back to them.
-- Rule of the booth: visitors must know they're joining a demo network.
-
-## Known limitations
-
-- **HTTP only.** Manual visits must use `http://`, not `https://`.
-- **Captive popups are unreliable on modern Android / Samsung.** The dashboard
-  and portal both say loudly: if the sign-in window doesn't appear, open
-  `http://192.168.4.1/` in a real browser.
-- **Max ~8 simultaneous clients** on the SoftAP.
-- **Classic ESP32 has no native USB**, so no USB-HID / rubber-ducky mode from
-  this board.
+[Computer setup](BOOTH-SETUP.md) · [Experiment sheet](EXPERIMENTS.md)

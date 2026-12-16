@@ -4,7 +4,7 @@
 
 [API index](README.md) · [Data access and host boundaries](../plugin-authoring.md#backend-and-data)
 
-- [Phase3](#phase3) — supporting declaration
+- [Phase3](#phase3) · supporting declaration
 
 ## Phase3
 

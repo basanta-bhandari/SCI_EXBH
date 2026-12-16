@@ -6,7 +6,7 @@ API v1 alone does not identify every available capability. Exact types live in `
 and `plugin-ui.ts`. Custom practice submissions additionally follow the
 [problem contract](plugin-problem-contract.md).
 
-## 1. Boundary
+## Boundary
 
 Frontend interceptors prepare actual learner content; they do not provide native send/
 steer methods, mutable agents, backend hook registration or generic model-context events.
@@ -19,7 +19,7 @@ capability. Plugins own external input, intentional transformations, UI and pers
 Surfaces cover page bodies, not arbitrary regions; no transcript-only coverage or navigation
 suspension/restoration is provided.
 
-## 2. Learner content
+## Learner content
 
 `PluginSubmissionContent` is `{text: string, images: readonly ImageContent[]}`. Images
 are Pi native `{type:"image",data:<base64>,mimeType:<string>}` blocks. Text precedes images;
@@ -41,7 +41,7 @@ separate. Correctness, commitments, timestamps, identities, question snapshots a
 result envelopes are never mutable learner input. Preserve finite JSON/raw strings without
 coercion, trimming or truthiness filtering.
 
-## 3. Targets and context
+## Targets and context
 
 `PluginSubmissionTarget` is the host-produced readonly target, sharing the input's `type`:
 `sessionId`, `sessionKind`, applicable `channels`, opaque `surfaceTarget` and variant data:
@@ -72,7 +72,7 @@ a plugin error, not failure of an accepted submission. Snapshot eligible callbac
 delivery, invoke without blocking native stream consumption on async observers, and continue
 after individual observer failure. Late registrations/canceled-owner callbacks do not run.
 
-## 4. Registration and ordering
+## Registration and ordering
 
 ```ts
 interface PluginSubmissionInterceptor {
@@ -100,20 +100,20 @@ a current ready editor value. Context-only attachments need not advertise native
 Predicate exceptions report errors and contribute no readiness. Captured unregister/unload
 cancels preparation, not silent omission; new registrations join the next attempt.
 
-## 5. Preparation, acceptance and retries
+## Preparation, acceptance and retries
 
 One runner covers normal/contextual/opening messages, busy steers, builtin/custom answers
 and native/custom practice submissions:
 
-1. Capture the native view/occurrence and reserve one attempt **before any await**.
-2. Finish original-target dictation/editor publication. Recheck identity; capture final
+- Capture the native view/occurrence and reserve one attempt **before any await**.
+- Finish original-target dictation/editor publication. Recheck identity; capture final
    learner input, form draft and readonly history. Never switch targets after an await.
-3. Keep preparation distinct from delivery; preserve visible drafts and prevent duplicates.
-4. Run ordered interceptors serially, validating each output.
-5. Recheck instance/occurrence/readiness/plugin ownership. Rebuild builtin derived answers
+- Keep preparation distinct from delivery; preserve visible drafts and prevent duplicates.
+- Run ordered interceptors serially, validating each output.
+- Recheck instance/occurrence/readiness/plugin ownership. Rebuild builtin derived answers
    through native grading using captured rendered question data, not plugin-supplied fields.
-6. Create optimism from prepared content; use existing POST/admission/steer delivery.
-7. Notify acknowledged acceptance once, including internal steer fallback; release the
+- Create optimism from prepared content; use existing POST/admission/steer delivery.
+- Notify acknowledged acceptance once, including internal steer fallback; release the
    preparation/delivery lease on acknowledgment/refusal, **not** model-stream completion.
    Fresh busy steers may prepare while earlier accepted work streams.
 
@@ -138,7 +138,7 @@ newer edits remain. Host never clears plugin-private material: its acceptance ob
   fresh; no global deduplication/exactly-once transaction is added.
 - Between problems, empty text with pending plugin content is a submission, not control-only Next.
 
-## 6. Validation and host authority
+## Validation and host authority
 
 Capture native `QuestionData` privately with its actual shuffle/resolved grading. Combine
 final dictation/reading fields before hooks; afterward validate types, finite confidence,
@@ -157,7 +157,7 @@ reading only on teach checks. Public DTOs have empty inapplicable channels; none
 text/images reject. Transport/envelopes omit inapplicable channels, preserving absence versus
 presence. Practice custom submissions have submission/thinking, not reading-thinking.
 
-## 7. Images, transport and model admission
+## Images, transport and model admission
 
 Use additive optional native image fields beside existing strings; old records replay without
 migration. Text/steer/native-thinking inputs carry optional `images`; builtin/plugin answers
@@ -209,7 +209,7 @@ ChatGPT/subscription/Claude CLI transport and CLI text-before-images ordering re
 Parked steers retain existing memory-only tradeoffs: acknowledged acceptance can notify,
 but is not guaranteed durable history or a replayable notification.
 
-## 8. Public surface contract
+## Public surface contract
 
 ```ts
 interface PluginSurfaceProps {
@@ -264,7 +264,7 @@ Dialogs share headerless/X presentation within their modal bounds. `onClose` is 
 not an async veto. Abort/programmatic disposal follows normal handle cleanup. Shared
 Escape/focus ownership follows the [interaction contract](dialog-overlay-contract.md).
 
-## 9. Testing
+## Testing
 
 Cover ordering/immutable transforms, readiness, final speech publication, stale occurrence/
 model/view/registration, cancellation retaining drafts, busy fallback once-only interception,

@@ -56,6 +56,8 @@ interface KeysResponse {
 	providers?: ProviderKeyInfo[];
 }
 
+const HACK_CLUB_BASE_URL = "https://ai.hackclub.com/proxy/v1";
+
 /** The custom endpoint's non-secret status (GET /api/custom-provider). */
 interface CustomStatus {
 	keyReuseRequired: boolean;
@@ -961,13 +963,32 @@ function CustomEndpointEditor({
 
 	return (
 		<div data-testid="custom-endpoint-editor" className="flex flex-col gap-2 rounded-sm px-1 py-1.5">
+			<button
+				type="button"
+				data-testid="custom-hack-club"
+				disabled={busy || pinsBusy}
+				className="self-start text-xs text-foreground underline underline-offset-2 disabled:opacity-50"
+				onClick={() => {
+					if (normalizeBaseUrl(baseUrl) !== HACK_CLUB_BASE_URL) {
+						setKey("");
+						setKeyTouched(false);
+						setManualModels("");
+					}
+					setReuseKey(false);
+					setBaseUrl(HACK_CLUB_BASE_URL);
+					setAuthMode("apiKey");
+					setError(null);
+				}}
+			>
+				Use Hack Club AI proxy
+			</button>
 			<div className="flex items-center gap-2">
 				<span className="shrink-0 font-ui text-xs text-foreground">Custom endpoint</span>
 				<input
 					ref={baseUrlRef}
 					type="text"
 					value={baseUrl}
-					onChange={(e) => setBaseUrl(e.target.value)}
+					onChange={(e) => { setBaseUrl(e.target.value); setReuseKey(false); }}
 					placeholder="Base URL, e.g. http://localhost:11434/v1"
 					aria-label="Custom endpoint base URL"
 					data-testid="custom-baseurl-input"
