@@ -241,7 +241,8 @@ addEventListener('DOMContentLoaded',selectExperiment);
       data.status);
     set('ssid', telem.ssid || 'Free_Public_WiFi');
     set('portal', data.portal);
-    set('clients', present(telem.n) && present(telem.capacity) ?
+    set('clients', data.ripple && typeof data.phone_connected === 'boolean' ?
+      (data.phone_connected ? '1 / 1' : '0 / 1') : present(telem.n) && present(telem.capacity) ?
       telem.n + ' / ' + telem.capacity : telem.n);
     set('rate', data.fresh && data.hz > 0 ? data.hz.toFixed(2) + ' Hz' : null);
     set('uptime', duration(telem.up));
@@ -250,6 +251,8 @@ addEventListener('DOMContentLoaded',selectExperiment);
       return stationCard(st, data, idx);
     }).join('') || empty(data.fresh ?
       'waiting for a device to join "' + (telem.ssid || 'Free_Public_WiFi') + '"…' :
+      data.ripple ? (data.phone_connected ? 'Phone connected. Open Sensing to see live readings.' :
+        data.phone_connected === false ? 'Join Kanti_Wifi_Exhibiton on the test phone.' : 'Waiting for phone association data.') :
       'connect the ESP32 to see live readings');
     var reports = JSON.stringify(data.visits);
     if (lastReports !== reports) {

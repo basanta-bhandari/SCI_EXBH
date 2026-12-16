@@ -97,6 +97,12 @@ header .selected{background:#163d34;color:white}
 <article><h2>Last 30 seconds</h2><p id="history">Waiting for readings.</p><div id="bars" aria-hidden="true"></div><div class="key"><span>30s ago</span><span>Orange marks a change</span><span>Now</span></div></article>
 <article><h2 id="quality">Checking the sensor</h2><p id="advice"></p><button id="cal" disabled>Learn quiet room · 30s</button></article>
 </div>
+<article id="phoneReport" hidden style="margin-top:20px">
+<h2>Test phone</h2>
+<p id="phoneAssociation"></p>
+<p id="phoneWalk"></p>
+<p id="phoneCheck"></p>
+</article>
 <article id="trials">
 <div class="row"><h2>Try it in your space</h2><small>Experimental</small></div>
 <p>Keep the sensor and Wi-Fi source still. Only test in your own space with everyone’s permission.</p>
@@ -371,7 +377,7 @@ function drawPlot(d,force=false){
  put('plotExplain',csi?'Across · 48 Wi-Fi subcarriers. Depth · 10 seconds. Height · amplitude relative to each frame’s mean.':
  'Across · received strength, weak to strong. Depth · 30 seconds. Height · '+(ble?'BLE advertisements':'Wi-Fi frames')+' per second on a log scale.');
  put('peak',rows.length?'Peak '+(csi?peak.toFixed(2)+'×':Math.round(peak)+'/s'):'No readings');
- const missing=d.booth?'Radio history requires Ripple firmware. Use Signal details with the exhibition board.':csi?'Join Ripple-ESP32 and open 192.168.4.1 for detailed CSI.':ble?'Waiting for the BLE receiver.':'Waiting for live radio measurements.';
+ const missing=d.booth?'Radio history requires Ripple firmware. Use Signal details with the exhibition board.':csi?'Join Kanti_Wifi_Exhibiton and open 192.168.4.1 for detailed CSI.':ble?'Waiting for the BLE receiver.':'Waiting for live radio measurements.';
  put('plotNote',!rows.length?missing:!peak?'No transmissions heard in this window.':holdPlot?'Display paused · sensing continues':'Drag to rotate · point at a peak to inspect it');
  for(let i=0;i<=10;i++)line(proj(i/10,0,0),proj(i/10,0,1),'#23424a');
  for(let j=0;j<=6;j++)line(proj(0,0,j/6),proj(1,0,j/6),'#24444c');
@@ -621,7 +627,7 @@ function updateTrials(d,ready){
   el(id).disabled=d.booth||!ready||!!test||!!trial||(seat&&(!csi||(id!=='empty'&&!profiles.empty)));
   if(seat)put(id,(profiles[id]?'✓ ':'')+names[id])
  }
- put('seatGuide',d.booth?'Seat comparisons need Ripple firmware and a CSI feed.':!csi?'For seat learning, join Ripple-ESP32 and open 192.168.4.1. Leave that device in place with the page open.':'First record the empty room, then sit in each spot and record it. You get 12 seconds to get ready and 8 seconds to stay still. Relearning the empty room clears seats.');
+ put('seatGuide',d.booth?'Seat comparisons need Ripple firmware and a CSI feed.':!csi?'For seat learning, join Kanti_Wifi_Exhibiton and open 192.168.4.1. Leave that device in place with the page open.':'First record the empty room, then sit in each spot and record it. You get 12 seconds to get ready and 8 seconds to stay still. Relearning the empty room clears seats.');
  const result=ready&&csi&&!trial&&!test&&d.status!=='Activity'?classify(seconds(d.rows,Math.floor(d.now)-3,3)):'';
  const message=result==='empty'?'Looks like the empty room':result==='Unsure'?'Unsure · no stable match':result?'Possible match · '+names[result]:'';
  put('match',message);
@@ -634,7 +640,26 @@ function updateTrials(d,ready){
 function draw(d){
  const {live,status,mode,limit,rows,now}=d,csi=mode==='CSI',v=rows.at(-1);
  latest=d;
- const sparse=live&&!d.booth&&d.rate<3,ready=live&&limit&&!sparse;
+ const radio=d.radio?.at(-1);
+ const connected=!!(live||radio||d.usb||direct&&status&&status!=='Offline');
+ const source=d.simulation?'Simulation':d.booth?'Booth phone':radio?radio[3]?'Phone':'Router':'Wi-Fi';
+ if(!direct){
+  const show = !d.booth && !d.simulation && (d.usb || d.phone_results);
+  el('phoneReport').hidden = !show;
+  if(show){
+   const association = d.phone_connected === true ? 'Connected to Kanti_Wifi_Exhibiton.' :
+    d.phone_connected === false ? 'No phone connected to Kanti_Wifi_Exhibiton.' : 'Waiting for association data.';
+   put('phoneAssociation', association);
+   const walk = d.phone_results?.walk;
+   const check = d.phone_results?.check;
+   const outcomes = {detected:'Change detected during the walk', 'quiet-change':'Signal changed during the still period', 'no-change':'No change detected'};
+   put('phoneWalk', walk ? `Last phone walk · ${outcomes[walk.outcome]} · ${walk.at}` : 'Waiting for a completed walk test on the phone.');
+   put('phoneCheck', check ? `Last connection test · ${check.replies}/10 replies` +
+    (check.replies ? ` · ${check.median} ms median · ${check.spread} ms spread` : '') + ` · ${check.at}` : '');
+  }
+ }
+ const sparse=live&&!d.booth&&d.rate<3;
+ const ready=live&&limit&&!sparse&&status!=='Collecting';
  const bins=Array(30).fill('');
  let last=null;
  if(ready)for(const [t,,, ,hit] of rows){
@@ -649,16 +674,21 @@ function draw(d){
  level=ready?Math.min(2,v[2]/limit):0;
  document.body.dataset.state=scene;
  document.body.style.setProperty('--accent',!ready?'#456277':active?'#a44711':'#21795f');
- put('link',live?'Connected':'Offline');
- const title=!live?'Sensor offline':sparse?'Weak signal':!limit?'Learning the room':active?'Possible movement':'All quiet';
+ put('link',connected?source+(live?' · '+mode+' · '+d.rate+' Hz':' · waiting'):'Offline');
+ const title=!connected?'Sensor offline':!live?'Waiting for readings':!limit?'Learning the room':
+   !ready?'Collecting readings':active?'Possible movement':'All quiet';
  let headline=title;
- put('hint',!live?(direct?'Reconnect to Ripple-ESP32 and keep this page open.':'Check the USB cable and give the sensor a few seconds to reconnect.'):sparse?'There are too few readings to tell if anything moved. Try moving closer.':!limit?'Stay still while Ripple learns what a quiet room feels like. '+d.progress+'% complete.':active?'The Wi-Fi signal changed. Movement nearby could explain it.':'No recent movement detected. Someone sitting still may go unnoticed.');
- put('quality',!live?'Waiting for the sensor':sparse?'Move closer':csi?'Fine movement sensing':'Basic movement sensing');
- put('advice',!live?'Readings will resume automatically when the sensor reconnects.':sparse?'Keep the sensor in the open, away from metal objects.':csi?'Small changes may show up. If the room looks busy when it’s still, teach Ripple what quiet looks like again.':'Larger movements are easier to pick up. Keep the transmitter and receiver still.');
- if(d.booth){
-   put('advice','Booth mode uses one connected device. Keep it still. Radio, barrier and seat tests need Ripple firmware.');
-   if(!live)put('hint','Connect a test phone to the booth network and keep Wi-Fi active.');
- }
+ const connect='Join Kanti_Wifi_Exhibiton on a phone and keep http://192.168.4.1/ open.';
+ const advice=d.booth?'Keep one test phone connected to the booth network.':radio?.[3]||direct?
+   'Keep the phone still with the direct page open.':connect;
+ put('hint',!connected?(direct?connect:status==='Offline'?'Dashboard unavailable. Check the local server.':'Check the USB connection.'):
+   !live?'The board is connected. Movement estimates are paused until readings resume.':
+   !limit?'Stay still while the sensor learns the room. '+d.progress+'% complete.':
+   !ready?'Too few recent readings to estimate movement.':
+   active?'The signal changed. Movement or interference can cause this.':'No recent movement detected. Someone sitting still may go unnoticed.');
+ put('quality',!connected?'Waiting for the sensor':!live?'Signal paused':csi?'Fine movement sensing':'Basic movement sensing');
+ put('advice',d.booth?'Booth mode uses one connected device. Radio, barrier and seat tests need Ripple firmware.':
+   d.simulation?'Simulated measurements. No live sensor is in use.':!ready?advice:'Keep the transmitter and receiver still.');
  put('history',!ready?'History starts when the sensor is ready.':last===null?'No changes in the available readings.':active?'The signal just changed.':'Last change '+Math.ceil(now-last)+' seconds ago.');
  bars.forEach((b,i)=>b.className=bins[i]);
  el('cal').disabled=!ready||!!test;el('walk').disabled=!ready;
@@ -707,7 +737,7 @@ async function onboard(){
   if(kind==='CSI'&&frames.length&&t-frames.at(-1)<1.5){if(type==='R')continue}
   else if(type==='C'&&frames.length<12)continue;
   const mode=type==='C'?'CSI':'RSSI';
-  if(mode!==kind||t-records.at(-1)?.[0]>2)reset();
+  if(mode!==kind||records.length&&(t-records.at(-1)[0]>=10||+ch!==records.at(-1)[5]))reset();
   kind=mode;
   const sum=a.reduce((n,x)=>n+Number(x),0);
   a=a.map(x=>+x*48/sum);
@@ -720,7 +750,7 @@ async function onboard(){
    variance+=Math.max(0,squares/vectors.length-(total/vectors.length)**2);
   }
   const score=Math.sqrt(variance/vectors[0].length)*(a.length?100:1);
-  records.push([t,r,score,a,threshold?score>threshold:null,+ch]);
+  records.push([t,r,score,a,threshold&&vectors.length>=4?score>threshold:null,+ch]);
   if(!threshold&&vectors.length>=4){
    baseline.push([t,score]);
    if(t-baseline[0][0]>=duration&&baseline.length>=24){
@@ -728,13 +758,13 @@ async function onboard(){
     threshold=+(m+Math.max(5*median(vals.map(x=>Math.abs(x-m))),m*.35,a.length?1.5:.9)).toFixed(2)
    }
   }
-  if(threshold&&score>threshold)hold=t+1.2
+  if(threshold&&vectors.length>=4&&score>threshold)hold=t+1.2
  }
  records=records.filter(x=>now-x[0]<30);
  const live=now-records.at(-1)?.[0]<2;
  return {radio,rows:records,now,live,limit:threshold,progress:baseline.length?Math.min(99,Math.floor((now-baseline[0][0])*100/duration)):0,
- mode:kind,channel:records.at(-1)?.[5],rate:records.filter(x=>now-x[0]<1).length,
- status:!live?'No samples':!threshold?'Calibrating':now<hold?'Activity':'Quiet'}
+ mode:kind,channel:records.at(-1)?.[5],rate:Math.round(records.filter(x=>now-x[0]<3).length*10/3)/10,
+ status:!live?'No samples':!threshold?'Calibrating':records.at(-1)[4]===null?'Collecting':now<hold?'Activity':'Quiet'}
 }
 if(direct){
  el('device').innerHTML='Wi-Fi &nbsp; <a href="/Ripple.pyz">Download USB launcher</a>';

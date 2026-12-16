@@ -33,6 +33,10 @@ Connect one stationary phone. Open [Sensing](http://127.0.0.1:8090/#sensing) and
 
 Changing tabs leaves the board program alone. The dashboard detects the serial format. Run only one USB reader. Keep the exhibition firmware for both the portal and basic sensing. The direct Ripple page can provide the Wi-Fi traffic needed for CSI when using Ripple firmware. Returning to the awareness tab closes the sensing view and clears browser-only trials.
 
+With the updated Ripple firmware, join **Kanti_Wifi_Exhibiton** without a password. If your phone does not show a sign-in prompt, stay connected and open [http://192.168.4.1/](http://192.168.4.1/) manually. The Tux welcome page links to the movement experiment. The board keeps one station at a time for the experiment. **Test this Wi-Fi connection** measures HTTP round trips and failed requests. Sensing on the laptop shows the latest completed phone walk and connection test received over USB.
+
+On the exhibition computer, copy this folder and follow the Linux setup above. Connect the ESP32 with a USB data cable. The computer can stay on its regular Wi-Fi or Ethernet. Open the laptop dashboard on port 8090 and select **Sensing**. If several USB serial adapters are connected, pass the ESP32 device path to the launcher, for example `scripts/run-dashboard.sh /dev/ttyUSB0`.
+
 ## Maintenance
 
 `dashboard.py` serves both tabs and reads serial at 115200 baud. `ripple.py` calculates the baseline and variation. `dashboard.html` and `ripple.html` contain the views. Keep all four files together. Run `python3 -m unittest` here to check the signal calculations.

@@ -58,7 +58,10 @@ class Monitor:
             if not amps: return
         elif amps and len(self.csi)<12: return
         mode = 'CSI' if amps else 'RSSI'
-        if mode!=self.mode or (self.rows and now-self.rows[-1][0]>2):
+        # Keep a baseline through short gaps on the same channel.
+        # The motion window still expires independently.
+        if (mode != self.mode or ch != getattr(self, "channel", None)
+                or (self.rows and now - self.rows[-1][0] >= 10)):
             self.calibrate()
         self.mode=mode
         self.channel=ch
@@ -76,15 +79,17 @@ class Monitor:
                 med=statistics.median(vals)
                 mad=statistics.median(abs(x-med) for x in vals)
                 self.limit=round(med+max(5*mad,med*.35,1.5 if amps else .9),2)
-        if self.limit and score>self.limit: self.hold=now+1.2
-        self.rows.append((now,rssi,score,amps,score>self.limit if self.limit else None))
+        hit = score > self.limit if self.limit and len(self.recent) >= 4 else None
+        if hit:
+            self.hold = now + 1.2
+        self.rows.append((now, rssi, score, amps, hit))
 
     def snapshot(self,now):
         rows=[r for r in self.rows if now-r[0]<30]
         live=bool(rows and now-rows[-1][0]<2 and self.status=='Live')
         return dict(booth=self.slow,now=now,rows=rows,mode=self.mode,
                     radio=[a for t,a in self.radio if now-t<30] if self.radio and now-self.radio[-1][0]<3 and self.status!='Waiting for USB' else [],channel=getattr(self,'channel',None),
-                    rate=round(sum(r[0]>=now-6 for r in rows)/6,1) if self.slow else sum(r[0]>=now-1 for r in rows),limit=self.limit,
+                    rate=round(sum(r[0]>=now-6 for r in rows)/6,1) if self.slow else round(sum(r[0]>=now-3 for r in rows)/3,1),limit=self.limit,
                     progress=min(99,int(100*min((now-self.cal[0][0])/self.duration,len(self.cal)/self.minimum))) if self.cal else 0,
                     live=live,status=('No samples' if self.status=='Live' else self.status) if not live else
-                    'Calibrating' if not self.limit else 'Activity' if now<self.hold else 'Quiet')
+                    'Calibrating' if not self.limit else 'Collecting' if rows[-1][4] is None else 'Activity' if now<self.hold else 'Quiet')

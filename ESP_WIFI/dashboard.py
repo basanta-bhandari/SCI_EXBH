@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import statistics
 import subprocess
 import sys
@@ -43,6 +44,8 @@ class Monitor:
         self.lock = threading.Lock()
         self.sensor = ripple.Monitor()
         self.reference = None
+        self.using_ripple = False
+        self.phone_results = {}
         self.diagnostics = diagnostics
         self.telem = {}
         self.stations = {}
@@ -72,8 +75,24 @@ class Monitor:
                 self.last = None
                 self.sensor = ripple.Monitor()
                 self.reference = None
+                self.using_ripple = False
+                self.phone_results.clear()
 
     def read_line(self, line):
+        if line.startswith("PHONE "):
+            walk = re.fullmatch(r"PHONE walk (quiet-change|detected|no-change)", line)
+            check = re.fullmatch(r"PHONE check (10|[0-9]),([0-9]{1,4}),([0-9]{1,4})", line)
+            stamp = time.strftime("%H:%M:%S")
+            if walk:
+                with self.lock:
+                    self.phone_results["walk"] = {"outcome": walk[1], "at": stamp}
+            elif check:
+                replies, median, spread = map(int, check.groups())
+                with self.lock:
+                    self.phone_results["check"] = {
+                        "replies": replies, "median": median, "spread": spread, "at": stamp,
+                    }
+            return False
         if line == "SEARCH" or line.startswith(("A,", "C,", "R,")):
             with self.lock:
                 if self.sensor.slow:
@@ -83,6 +102,7 @@ class Monitor:
                     self.sensor.feed(line, time.monotonic())
                 except (ValueError, OverflowError):
                     return False
+                self.using_ripple = True
                 self.status = "Ripple firmware detected. Open the Sensing tab."
             return True
         if line == "ERROR: ESP32 failed to start the access point.":
@@ -119,6 +139,7 @@ class Monitor:
                 telem[key] = payload[key][:80]
         now = time.monotonic()
         with self.lock:
+            self.using_ripple = False
             restarted = telem.get("up", 0) < self.telem.get("up", 0)
             resumed = self.last is None or now - self.last >= STALE_SECONDS
             if restarted or resumed:
@@ -201,13 +222,22 @@ class Monitor:
             if fresh and len(self.ticks) > 1 and self.ticks[-1] > self.ticks[0]:
                 hz = round((len(self.ticks) - 1) / (self.ticks[-1] - self.ticks[0]), 2)
             return {"simulation": self.simulation,
-                    "ripple": not self.simulation and not self.sensor.slow and bool(self.sensor.mode),
+                    "ripple": self.using_ripple,
+                    "phone_connected": self.phone_association(now),
                     "telem": self.telem if fresh else {}, "stations": stations,
                     "visits": list(self.visits), "serial_ok": self.connected,
                     "fresh": fresh, "status": self.status, "hz": hz,
                     "saved": self.saved, "save_error": self.save_error,
                     "portal": PORTAL, "history_seconds": HISTORY_SECONDS,
                     "variation_seconds": VARIATION_SECONDS}
+
+    def phone_association(self, now):
+        # Caller holds the monitor lock. The radio packet has a fresh peer bit.
+        if self.using_ripple and self.sensor.radio:
+            last_at, report = self.sensor.radio[-1]
+            if now - last_at < 3:
+                return bool(report[3])
+        return None
 
 
 def replay(monitor):
@@ -357,7 +387,13 @@ class Handler(BaseHTTPRequestHandler):
             content_type = "text/html; charset=utf-8"
         elif self.path == "/api":
             with self.server.monitor.lock:
-                data = self.server.monitor.sensor.snapshot(time.monotonic())
+                monitor = self.server.monitor
+                now = time.monotonic()
+                data = monitor.sensor.snapshot(now)
+                data["usb"] = monitor.connected
+                data["simulation"] = monitor.simulation
+                data["phone_connected"] = monitor.phone_association(now)
+                data["phone_results"] = dict(monitor.phone_results)
             body = json.dumps(data).encode()
             content_type = "application/json"
         elif self.path == "/data":

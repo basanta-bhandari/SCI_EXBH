@@ -55,3 +55,57 @@ class SensingTests(unittest.TestCase):
         sensor.feed("R,-70,6", 10)
         self.assertEqual(sensor.snapshot(10)["status"], "Activity")
         self.assertFalse(sensor.snapshot(13)["live"])
+
+    def test_short_gap_retains_baseline_without_claiming_quiet(self):
+        sensor = self.monitor.sensor
+        for i in range(100):
+            sensor.feed("R,-55,6", i / 10)
+        limit = sensor.limit
+        self.assertIsNotNone(limit)
+        sensor.feed("A," + ",".join(map(str, [1, 1000, 6] + [0] * 52)), 12)
+        paused = sensor.snapshot(12.5)
+        self.assertFalse(paused["live"])
+        self.assertTrue(paused["radio"])
+        sensor.feed("R,-55,6", 14)
+        self.assertEqual(sensor.snapshot(14)["status"], "Collecting")
+        self.assertEqual(sensor.limit, limit)
+        for i in range(1, 12):
+            sensor.feed("R,-55,6", 14 + i / 10)
+        self.assertEqual(sensor.snapshot(15.2)["status"], "Quiet")
+        sensor.feed("R,-55,6", 26)
+        self.assertIsNone(sensor.limit)
+
+    def test_channel_change_resets_calibration(self):
+        sensor = self.monitor.sensor
+        for i in range(100):
+            sensor.feed("R,-55,6", i / 10)
+        sensor.feed("R,-55,11", 10)
+        self.assertIsNone(sensor.limit)
+        self.assertEqual(sensor.channel, 11)
+
+    def test_rate_smooths_brief_gaps(self):
+        sensor = self.monitor.sensor
+        for i in range(16):
+            sensor.feed("R,-55,6", i / 10)
+        self.assertGreater(sensor.snapshot(2.6)["rate"], 3)
+
+    def test_ripple_phone_association_is_independent_of_motion_samples(self):
+        self.monitor.read_line("A," + ",".join(map(str, [1, 1000, 6, 1] + [0] * 51)))
+        data = self.monitor.snapshot()
+        self.assertTrue(data["ripple"])
+        self.assertTrue(data["phone_connected"])
+        self.assertFalse(self.monitor.sensor.rows)
+        self.monitor.read_line("A," + ",".join(map(str, [2, 1000, 6, 0] + [0] * 51)))
+        self.assertIs(self.monitor.snapshot()["phone_connected"], False)
+        self.monitor.connection(False, "disconnected")
+        self.assertIsNone(self.monitor.snapshot()["phone_connected"])
+
+    def test_forwarded_phone_results_are_kept_in_memory(self):
+        self.monitor.read_line("PHONE walk detected")
+        self.monitor.read_line("PHONE check 9,42,18")
+        self.monitor.read_line("PHONE check 15,42,18")
+        self.assertEqual(self.monitor.phone_results["walk"]["outcome"], "detected")
+        self.assertEqual(self.monitor.phone_results["check"]["replies"], 9)
+        self.assertEqual(self.monitor.phone_results["check"]["median"], 42)
+        self.monitor.connection(False, "disconnected")
+        self.assertFalse(self.monitor.phone_results)
