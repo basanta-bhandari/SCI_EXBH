@@ -1,6 +1,7 @@
 {
 	"name": "tutor",
 	"version": "0.8.0",
+	"homepage": "https://github.com/basanta-bhandari/SCI_EXBH",
 	"desktopName": "learnharness.desktop",
 	"description": "An agent harness for learning: adaptive teaching, practice, and a persistent knowledge graph.",
 	"type": "module",

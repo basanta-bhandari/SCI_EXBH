@@ -12,13 +12,6 @@ if ss -ltn 'sport = :3000' | grep -q LISTEN; then
   echo "Port 3000 is busy — Tutor may already be running: http://localhost:3000"; exit 1
 fi
 
-# Check build inputs before discarding the working exhibition build.
-if [[ "${1:-}" == "--rebuild" || ! -f .next/BUILD_ID ]]; then
-  if [[ ! -f LICENSE || ! -f plugins/flashcards/FSRS-LICENSE.txt ]]; then
-    echo "Restore the project notices before rebuilding. Any existing build is unchanged." >&2
-    exit 1
-  fi
-fi
 [[ "${1:-}" == "--rebuild" ]] && rm -rf .next
 [[ -d node_modules ]] || npm ci
 for p in plugins/*/; do
