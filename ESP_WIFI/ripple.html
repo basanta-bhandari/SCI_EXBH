@@ -98,7 +98,8 @@ header .selected{background:#163d34;color:white}
 <article><h2 id="quality">Checking the sensor</h2><p id="advice"></p><button id="cal" disabled>Learn quiet room · 30s</button></article>
 </div>
 <article id="phoneReport" hidden style="margin-top:20px">
-<h2>Test phone</h2>
+<h2 id="phoneTitle">Test phone</h2>
+<a id="deviceCards" hidden target="_top" href="/#wifi">View connected devices, signal histories and browser fingerprints</a>
 <p id="phoneAssociation"></p>
 <p id="phoneWalk"></p>
 <p id="phoneCheck"></p>
@@ -647,6 +648,9 @@ function draw(d){
   const show = !d.booth && !d.simulation && (d.usb || d.phone_results);
   el('phoneReport').hidden = !show;
   if(show){
+   put('phoneTitle', d.multi ? 'Connected devices' : 'Test phone');
+   el('deviceCards').hidden = !d.multi;
+   el('phoneWalk').hidden = el('phoneCheck').hidden = Boolean(d.multi);
    const association = d.phone_connected === true ? 'Connected to Kanti_Wifi_Exhibiton.' :
     d.phone_connected === false ? 'No phone connected to Kanti_Wifi_Exhibiton.' : 'Waiting for association data.';
    put('phoneAssociation', association);

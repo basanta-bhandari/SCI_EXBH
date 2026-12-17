@@ -46,7 +46,7 @@ CH340 appears, specify the board's port, for example
 - On the host, the dashboard is at **http://127.0.0.1:8090/**. Unplug and
   reconnect the board while the page is open. The same page should go offline
   and return to live readings.
-- On a visitor device, join **Free_Public_WiFi**. If the sign-in popup fails,
+- On a visitor device, join **Kanti_Wifi_Exhibiton** on the updated Kanti board, or **Free_Public_WiFi** on the older awareness firmware. If the sign-in popup fails,
   stay connected and type **http://192.168.4.1/** in the browser. The booth
   network provides the demo page locally.
 - The board diagnostic checkpoint is under

@@ -111,7 +111,7 @@ addEventListener('DOMContentLoaded',selectExperiment);
 </header>
 
 <p class="join">
-  <b>Demo network.</b> Opening the portal automatically shares browser details with this screen.
+  <b>Demo network.</b> <span id="joinPrompt">Open the portal to see the exhibit.</span>
   Use a team phone or ask permission first. Join <b id="ssid">Free_Public_WiFi</b>.
   If the sign-in popup doesn't appear (common on Samsung / newer Android),
   open a browser and go to <code id="portal">http://192.168.4.1/</code>.
@@ -180,9 +180,9 @@ addEventListener('DOMContentLoaded',selectExperiment);
   }
   function motionVerdict(v) {
     if (!present(v)) return { label: 'COLLECTING', cls: 'muted' };
-    if (v > 4)   return { label: 'MOVING',       cls: 'bad' };
-    if (v > 1.5) return { label: 'slight motion', cls: 'warn' };
-    return { label: 'still', cls: 'good' };
+    if (v > 4)   return { label: 'High signal variation',       cls: 'bad' };
+    if (v > 1.5) return { label: 'Slight signal variation', cls: 'warn' };
+    return { label: 'Stable signal', cls: 'good' };
   }
   function isLocalMac(mac) {
     try { return (parseInt(mac.split(':')[0], 16) & 0x02) !== 0; } catch (e) { return false; }
@@ -216,10 +216,23 @@ addEventListener('DOMContentLoaded',selectExperiment);
     var randTag = isLocalMac(st.mac) ? '<span class="badge badge-rand">randomized MAC</span>'
                                       : '<span class="badge">real OUI</span>';
     var varStr = present(st.variation) ? st.variation.toFixed(1) + ' dB' : '&mdash;';
-    return '<article class="card">' +
+    var deviceInfo = '';
+    if (data.multi) {
+      var profile = Object.entries(st.profile || {}).map(function (pair) {
+        return row(labels[pair[0]] || pair[0], pair[1]);
+      }).join('');
+      var check = /^(10|[0-9]),([0-9]{1,4}),([0-9]{1,4})$/.exec(st.check);
+      var walk = {'detected':'Signal change detected during the walk', 'quiet-change':'Signal changed during the quiet period',
+        'no-change':'No clear signal change'}[st.walk];
+      deviceInfo = '<h3>Phone tests</h3><dl class="details">'+row('Walk', walk || 'Waiting for a walk test')+
+        row('Connection', check ? check[1]+'/10 replies'+(Number(check[1]) ? ', median '+check[2]+' ms, spread '+check[3]+' ms' : '') : 'Waiting for a connection test')+
+        '</dl><h3>Browser fingerprint</h3>'+(profile ? '<dl class="details">'+profile+'</dl>' :
+        '<p>On this device, open the Tux welcome page and tap <b>Share these details</b>.</p>');
+    }
+    return '<article class="card">'  +
       '<div class="station-top">' +
         '<code><span style="color:'+color+'">&#9679;</span> ' + esc(st.mac) + ' ' + randTag + '</code>' +
-        '<span class="reading '+sigCls+'">'+st.rssi+' <small>dBm</small></span>' +
+        '<span class="reading '+sigCls+'">'+(present(st.rssi)?st.rssi:'…')+' <small>dBm</small></span>' +
       '</div>' +
       '<small class="muted">online '+duration(st.online)+' &middot; '+st.samples.length+' samples</small>' +
       '<div class="gauge"><i style="width:'+pct+'%;background:var(--'+(sigCls==='good'?'grn':sigCls==='warn'?'amber':'red')+')"></i></div>' +
@@ -227,21 +240,24 @@ addEventListener('DOMContentLoaded',selectExperiment);
       '<div class="motion">' +
         '<span class="motion-label '+motion.cls+'">&#9679; '+motion.label+'</span>' +
         '<span class="motion-meta">jitter <b style="color:var(--fg)">'+varStr+'</b> over '+data.variation_seconds+'s window</span>' +
-      '</div>' +
+      '</div>' + deviceInfo +
     '</article>';
   }
   function render(data) {
     var telem = data.telem, saved = data.saved, status = byId('status');
     status.setAttribute('data-live', data.fresh);
     byId("sim").hidden = !data.simulation;
-    document.querySelector('.join').hidden = data.simulation || data.ripple;
+    document.querySelector('.join').hidden = data.simulation || (data.ripple && !data.multi);
+    byId('visits-title').parentElement.hidden = data.multi;
+    document.querySelector('.cols').style.gridTemplateColumns = data.multi ? 'minmax(0,1fr)' : '';
+    set('joinPrompt', data.multi ? 'Tap Share these details on the Tux page to add your browser fingerprint to your device card.' : 'Opening the portal automatically shares browser details with this screen.');
     set('status', data.simulation ? 'simulation' : data.ripple ? 'sensing' : data.fresh ? 'LIVE' : data.serial_ok ? 'waiting' : 'USB offline');
     set('connection', data.fresh ?
       'ESP32 connected over USB' + (telem.build ? ' · firmware ' + telem.build : '') :
       data.status);
     set('ssid', telem.ssid || 'Free_Public_WiFi');
     set('portal', data.portal);
-    set('clients', data.ripple && typeof data.phone_connected === 'boolean' ?
+    set('clients', !data.multi && data.ripple && typeof data.phone_connected === 'boolean' ?
       (data.phone_connected ? '1 / 1' : '0 / 1') : present(telem.n) && present(telem.capacity) ?
       telem.n + ' / ' + telem.capacity : telem.n);
     set('rate', data.fresh && data.hz > 0 ? data.hz.toFixed(2) + ' Hz' : null);

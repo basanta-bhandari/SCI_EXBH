@@ -109,3 +109,41 @@ class SensingTests(unittest.TestCase):
         self.assertEqual(self.monitor.phone_results["check"]["median"], 42)
         self.monitor.connection(False, "disconnected")
         self.assertFalse(self.monitor.phone_results)
+
+    def test_multi_device_reports_follow_the_connection(self):
+        def links(*stations):
+            self.monitor.read_line("LINKS " + json.dumps({
+                "channel": 6, "capacity": 4, "n": len(stations), "stations": stations,
+            }))
+
+        a = dict(mac="phone A", id=10, rssi=-48, walk="detected")
+        b = dict(mac="phone B", id=11, rssi=0, check="9,42,18")
+        links(a, b)
+        self.monitor.read_line('PROFILE 10 {"br":"Browser A","secret":"ignored"}')
+        self.monitor.read_line('PROFILE 11 {"br":"Browser B"}')
+        for rssi in (-70, -62, -80, -55):
+            b["rssi"] = rssi
+            links(b, a)
+            self.monitor.read_line("R,-48,6")
+        state = self.monitor.snapshot()
+        cards = {st["mac"]: st for st in state["stations"]}
+        self.assertEqual(cards["phone A"]["variation"], 0)
+        self.assertGreater(cards["phone B"]["variation"], 4)
+        self.assertEqual(cards["phone A"]["profile"], {"br": "Browser A"})
+        self.assertEqual(cards["phone B"]["profile"], {"br": "Browser B"})
+        self.assertEqual(cards["phone A"]["walk"], "detected")
+        self.assertEqual(cards["phone B"]["check"], "9,42,18")
+        self.assertTrue(state["multi"] and state["ripple"])
+        self.assertFalse(self.monitor.sensor.slow)
+        self.assertTrue(self.monitor.sensor.rows)
+        self.assertNotIn("phone", self.monitor.diagnostics.read_text())
+        links(b)
+        self.assertEqual(len(self.monitor.snapshot()["stations"]), 1)
+        links(dict(a, id=12, rssi=0, walk=""), b)
+        self.monitor.read_line('PROFILE 10 {"br":"stale report"}')
+        fresh = next(st for st in self.monitor.snapshot()["stations"] if st["mac"] == "phone A")
+        self.assertFalse(fresh["profile"])
+        self.assertFalse(fresh["samples"])
+        self.assertIsNone(fresh["rssi"])
+        links()
+        self.assertIs(self.monitor.snapshot()["phone_connected"], False)

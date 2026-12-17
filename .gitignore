@@ -31,3 +31,5 @@ auth.json
 *.tsbuildinfo
 .DS_Store
 !LEARN_AI/tests/fixtures/**
+/AGENTS_HANDOFF.md
+/*.zip

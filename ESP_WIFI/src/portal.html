@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanti Wi-Fi Exhibition</title>
+<style>
+body{margin:0;padding:18px;background:#0d1117;color:#c9d1d9;font:15px/1.55 ui-monospace,monospace}
+main{max-width:760px;margin:auto}
+h1{color:#39c5cf;font-size:21px}
+.card{background:#010409;border:1px solid #30363d;border-radius:10px;padding:16px;margin:14px 0}
+.logo{color:#39c5cf;margin:0;font-size:clamp(11px,3.5vw,14px);line-height:1.15}
+.hint{background:#172554;border-color:#39c5cf;color:#cde7ff}
+a,button{font:inherit;cursor:pointer;display:inline-block;background:#19252a;color:#91edce;border:1px solid #39c5cf;border-radius:6px;padding:8px 12px}
+p{margin:10px 0}
+</style>
+</head>
+<body><main>
+<h1>Kanti Wi-Fi Exhibition</h1>
+<div class="card">
+<pre class="logo" aria-label="Tux the Linux penguin">   .--.
+  |o_o |   Kanti Wi-Fi
+  |:_/ |   Science Exhibition
+ //   \ \
+(|     | )
+/'\_   _/`\
+\___)=(___/</pre>
+<p>Use this phone as the signal source for a walk test. Keep it still with the movement page open. Completed tests are sent to the booth dashboard over USB.</p>
+<a href="http://192.168.4.1/sense">Open movement experiment</a>
+</div>
+<div class="card">
+<h2>Browser fingerprint</h2>
+<p>The host already shows the signal for this Wi-Fi connection. Share the browser and device details below to add them to your device card on the exhibition laptop.</p>
+<pre id="preview" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<button id="share" type="button">Share these details</button>
+<span id="status" role="status"></span>
+</div>
+<script>
+const profile = {br:navigator.userAgent.slice(0,240), platform:navigator.platform,
+  scr:screen.width+' × '+screen.height, viewport:innerWidth+' × '+innerHeight,
+  depth:screen.colorDepth, lang:navigator.language, tz:Intl.DateTimeFormat().resolvedOptions().timeZone,
+  touch:navigator.maxTouchPoints, cores:navigator.hardwareConcurrency, ram:navigator.deviceMemory,
+  cookies:navigator.cookieEnabled, theme:matchMedia('(prefers-color-scheme: dark)').matches?'Dark':'Light'};
+try {
+  const gl=document.createElement('canvas').getContext('webgl');
+  const ext=gl && gl.getExtension('WEBGL_debug_renderer_info');
+  if(ext) profile.gpu=String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)).slice(0,100);
+} catch {}
+// A short checksum lets visitors compare the settings shown in their reports.
+let checksum=2166136261;
+for (const ch of JSON.stringify(profile)) checksum=Math.imul(checksum^ch.charCodeAt(0),16777619);
+profile.fp=(checksum>>>0).toString(16).padStart(8,'0');
+const labels={br:'Browser',platform:'Platform',scr:'Screen',viewport:'Viewport',depth:'Color depth',
+  lang:'Language',tz:'Time zone',touch:'Touch points',cores:'Logical CPU cores',ram:'Memory hint (GB)',cookies:'Cookies enabled',
+  theme:'Color scheme',gpu:'Graphics renderer',fp:'Fingerprint checksum'};
+document.querySelector('#preview').textContent=Object.entries(profile).filter(([,v])=>v!=null)
+  .map(([k,v])=>labels[k]+' · '+v).join('\n');
+const share=document.querySelector('#share');
+share.onclick=async()=>{
+  share.disabled=true;
+  const status=document.querySelector('#status');
+  try {
+    const response=await fetch('/profile',{method:'POST',body:JSON.stringify(profile)});
+    if(!response.ok) throw Error();
+    status.textContent='Shared with the host.';
+  } catch {
+    status.textContent='Could not share. Stay on the exhibit network and try again.';
+    share.disabled=false;
+  }
+};
+</script>
+<div class="card hint">
+<p><strong>This network serves the exhibit locally.</strong> If your phone asks whether to stay connected without internet, choose to stay connected. On iPhone, the option is <strong>Without Internet</strong>.</p>
+<p>If the sign-in window closes, open <strong>http://192.168.4.1/</strong> in your normal browser.</p>
+</div>
+</main></body></html>

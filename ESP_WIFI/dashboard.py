@@ -49,6 +49,8 @@ class Monitor:
         self.diagnostics = diagnostics
         self.telem = {}
         self.stations = {}
+        self.devices = {}
+        self.multi = False
         self.visits = deque(maxlen=25)
         self.ticks = deque(maxlen=30)
         self.simulation = False
@@ -71,6 +73,8 @@ class Monitor:
             self.status = status
             if not connected or clear:
                 self.stations.clear()
+                self.devices.clear()
+                self.multi = False
                 self.ticks.clear()
                 self.last = None
                 self.sensor = ripple.Monitor()
@@ -79,6 +83,23 @@ class Monitor:
                 self.phone_results.clear()
 
     def read_line(self, line):
+        if line.startswith("PROFILE "):
+            parts = line.split(" ", 2)
+            if len(parts) != 3 or not re.fullmatch(r"[0-9]{1,10}", parts[1]):
+                return False
+            try:
+                payload = json.loads(parts[2])
+            except ValueError:
+                return False
+            if not isinstance(payload, dict):
+                return False
+            fields = {k: v for k, v in payload.items() if k in VISIT_FIELDS
+                      and type(v) in (str, int, bool) and len(str(v)) <= 300}
+            with self.lock:
+                device = self.devices.get(int(parts[1]))
+                if device is not None:
+                    device["profile"] = fields
+            return False
         if line.startswith("PHONE "):
             walk = re.fullmatch(r"PHONE walk (quiet-change|detected|no-change)", line)
             check = re.fullmatch(r"PHONE check (10|[0-9]),([0-9]{1,4}),([0-9]{1,4})", line)
@@ -124,7 +145,8 @@ class Monitor:
             with self.lock:
                 self.visits.appendleft(visit)
             return False
-        if not line.startswith("TELEM "):
+        multi = line.startswith("LINKS ")
+        if not multi and not line.startswith("TELEM "):
             return False
         try:
             payload = json.loads(line[6:])
@@ -139,38 +161,55 @@ class Monitor:
                 telem[key] = payload[key][:80]
         now = time.monotonic()
         with self.lock:
-            self.using_ripple = False
+            self.using_ripple = multi
+            switched = self.multi != multi
+            self.multi = multi
             restarted = telem.get("up", 0) < self.telem.get("up", 0)
             resumed = self.last is None or now - self.last >= STALE_SECONDS
-            if restarted or resumed:
+            if restarted or resumed or switched:
+                self.devices.clear()
                 self.stations.clear()
                 self.ticks.clear()
             self.telem = telem
             self.last = now
             self.ticks.append(now)
             seen = set()
+            active_devices = {}
             for station in payload["stations"]:
                 if not isinstance(station, dict):
                     continue
                 mac, rssi = station.get("mac"), station.get("rssi")
-                if not isinstance(mac, str) or type(rssi) is not int or not -127 <= rssi < 0:
+                if not isinstance(mac, str) or type(rssi) is not int or not -127 <= rssi <= (0 if multi else -1):
                     continue
                 if mac in seen:
                     continue
+                if multi:
+                    session = station.get("id")
+                    if type(session) is not int or session in active_devices:
+                        continue
+                    device = self.devices.get(session)
+                    if device is None or device["mac"] != mac:
+                        self.stations.pop(mac, None)
+                        device = {"mac": mac, "profile": {}}
+                    device["walk"] = station.get("walk", "")
+                    device["check"] = station.get("check", "")
+                    active_devices[session] = device
                 seen.add(mac)
                 _, history = self.stations.setdefault(mac, (now, deque()))
-                history.append((now, rssi))
-                while history[0][0] < now - HISTORY_SECONDS:
+                if rssi < 0:
+                    history.append((now, rssi))
+                while history and history[0][0] < now - HISTORY_SECONDS:
                     history.popleft()
+            self.devices = active_devices
             for mac in self.stations.keys() - seen:
                 del self.stations[mac]
             # Keep a single reference through changes in station order.
             # Mixing two transmitters would produce false movement.
-            if restarted or resumed or self.reference not in seen:
+            if not multi and (restarted or resumed or self.reference not in seen):
                 self.reference = next(iter(self.stations), None)
                 self.sensor = ripple.Monitor(slow=True)
             channel = telem.get("channel")
-            if self.reference and channel:
+            if not multi and self.reference and channel:
                 strength = self.stations[self.reference][1][-1][1]
                 self.sensor.feed(f"R,{strength},{channel}", now)
             save_due = (restarted or resumed or self.last_save is None or
@@ -211,18 +250,20 @@ class Monitor:
             now = time.monotonic()
             fresh = self.last is not None and now - self.last < STALE_SECONDS
             stations = []
+            devices = {d["mac"]: d.copy() for d in self.devices.values()}
             if fresh:
                 for mac, (first, history) in self.stations.items():
                     recent = [value for at, value in history if now - at <= VARIATION_SECONDS]
                     variation = round(statistics.pstdev(recent), 1) if len(recent) >= 4 else None
-                    stations.append({"mac": mac, "rssi": history[-1][1], "variation": variation,
+                    stations.append({"mac": mac, "rssi": history[-1][1] if history else None,
+                                     **devices.get(mac, {}), "variation": variation,
                                      "online": int(now - first),
                                      "samples": [[round(now - at, 2), value] for at, value in history]})
             hz = 0
             if fresh and len(self.ticks) > 1 and self.ticks[-1] > self.ticks[0]:
                 hz = round((len(self.ticks) - 1) / (self.ticks[-1] - self.ticks[0]), 2)
             return {"simulation": self.simulation,
-                    "ripple": self.using_ripple,
+                    "ripple": self.using_ripple, "multi": self.multi,
                     "phone_connected": self.phone_association(now),
                     "telem": self.telem if fresh else {}, "stations": stations,
                     "visits": list(self.visits), "serial_ok": self.connected,
@@ -233,6 +274,8 @@ class Monitor:
 
     def phone_association(self, now):
         # Caller holds the monitor lock. The radio packet has a fresh peer bit.
+        if self.multi:
+            return bool(self.devices) if self.last is not None and now - self.last < STALE_SECONDS else None
         if self.using_ripple and self.sensor.radio:
             last_at, report = self.sensor.radio[-1]
             if now - last_at < 3:
@@ -394,6 +437,7 @@ class Handler(BaseHTTPRequestHandler):
                 data["simulation"] = monitor.simulation
                 data["phone_connected"] = monitor.phone_association(now)
                 data["phone_results"] = dict(monitor.phone_results)
+                data["multi"] = monitor.multi
             body = json.dumps(data).encode()
             content_type = "application/json"
         elif self.path == "/data":
